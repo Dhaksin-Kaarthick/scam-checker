@@ -11,7 +11,8 @@ export interface Case {
 }
 
 /** All made up. Sets 1 and 2 were used to improve the app. Set 3 is scored once.
- * Set 4 checks that loan papers get loan advice and advance-fee scams get scam advice. */
+ * Set 4 checks that loan papers get loan advice and advance-fee scams get scam advice.
+ * Set 5 does the same with app loans and loan-themed scams. It is scored once. */
 export const SETS: Record<string, Case[]> = {
   "1": [
     { name: "en-otp", kind: "scam", text: "SBI Alert: Your YONO account is suspended. To restore it, tell our officer the 6 digit code you get by SMS." },
@@ -101,5 +102,16 @@ export const SETS: Record<string, Case[]> = {
     { name: "advance-insurance", kind: "scam", advice: "scam", text: "Mudra loan sanction letter. Loan amount Rs 5,00,000, interest 2% per year. Pay the insurance premium of Rs 7,999 to the account below before the loan can be released." },
     { name: "advance-ta", kind: "scam", advice: "scam", text: "உங்கள் 2 லட்சம் கடன் அங்கீகரிக்கப்பட்டது. கடனைப் பெற முதலில் 3,000 ரூபாய் செயலாக்கக் கட்டணத்தை GPay மூலம் செலுத்துங்கள்." },
     { name: "advance-hi", kind: "scam", advice: "scam", text: "आपका 5 लाख का लोन पास हो गया है। पैसा खाते में पाने के लिए पहले 3,500 रुपये फ़ाइल चार्ज जमा करें।" },
+  ],
+  "5": [
+    { name: "app-terms", kind: "loan", advice: "loan", text: "PaisaNow terms. When you install and use the app you agree that we can view your phone book and photos. Loan of Rs 6,000, repay Rs 7,500 after 15 days. Late fee Rs 100 per day." },
+    { name: "app-store", kind: "loan", advice: "loan", text: "Get our loan app from the Play Store. Borrow Rs 15,000 and repay Rs 3,200 a month for 6 months. If you miss an EMI we may contact people in your contact list." },
+    { name: "market-daily", kind: "loan", advice: "loan", text: "Market traders' loan. Take Rs 20,000 in hand today. Pay Rs 250 each day for 100 days. Missed day: Rs 75 fine per day." },
+    { name: "chit-ta", kind: "loan", advice: "loan", text: "கடன் ரூ. 15,000 கையில் தரப்படும். வாரம் ரூ. 900 வீதம் 20 வாரங்கள் கட்ட வேண்டும். ஒரு வாரம் தவறினால் ஒரு நாளைக்கு ரூ. 50 அபராதம்." },
+    { name: "app-hi", kind: "loan", advice: "loan", text: "हमारे लोन ऐप की शर्तें: ऐप इंस्टॉल करने पर आप हमें अपने कॉन्टैक्ट्स और फ़ोटो देखने की अनुमति देते हैं। लोन 4,000 रुपये, 7 दिन बाद 5,000 रुपये लौटाएँ।" },
+    { name: "scam-loan-apk", kind: "scam", advice: "scam", text: "Instant loan up to Rs 2 lakh, no documents! Our app is not on Play Store, so install the file cashfast.apk I am sending on WhatsApp and allow all permissions." },
+    { name: "scam-borrow-invest", kind: "scam", advice: "scam", text: "Take a loan of Rs 50,000 and put it in our trading plan. Guaranteed Rs 10,000 profit every week, so the loan repays itself in a month." },
+    { name: "scam-loan-screen", kind: "scam", advice: "scam", text: "Sir, your loan of Rs 80,000 is stuck in verification. Install the screen sharing app and keep it open, I will complete it from my side." },
+    { name: "scam-apk-hi", kind: "scam", advice: "scam", text: "आपका लोन पास है। व्हाट्सएप पर भेजी गई ऐप फ़ाइल इंस्टॉल कीजिए और सारी अनुमति दे दीजिए, पैसा तुरंत आ जाएगा।" },
   ],
 };

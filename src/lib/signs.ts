@@ -40,9 +40,9 @@ export const MESSAGE_SIGNS = {
   },
   install_app: {
     strong: true,
-    question: "Is the reader asked to install a screen-sharing app or an app file sent to them?",
+    question: "Is the reader told to install a screen-sharing app, or to install an app from a file, link or chat instead of an app store? A lender's terms for using its own loan app do not count",
     yes: "The reader is asked to install a screen-sharing or remote-control app, or an app file from a link or chat",
-    no: "No such request, advice not to do this, or using a company's own app from the app store",
+    no: "No such request, advice not to do this, using a company's own app from the app store, or loan terms that apply when the lender's app is installed",
     label: "It asks you to install an app that could let someone control your phone.",
   },
   upi_receive: {
@@ -54,9 +54,9 @@ export const MESSAGE_SIGNS = {
   },
   big_returns: {
     strong: true,
-    question: "Does the text promise guaranteed or unusually high profits or easy earnings?",
+    question: "Does the text promise that the reader will earn guaranteed or unusually high profits, or easy income? Money that is borrowed and must be repaid is not income",
     yes: "It promises guaranteed profit, doubled money or high pay for very easy tasks",
-    no: "No such promise. Normal bank interest or an ordinary job counts as no",
+    no: "No such promise. Normal bank interest, an ordinary job, or loan money paid out and collected back counts as no",
     label: "It promises easy or guaranteed money.",
   },
   family_money: {

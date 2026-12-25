@@ -3,6 +3,8 @@ import { SIGNS } from "./signs";
 export type Level = "high" | "careful" | "none";
 
 export const SURE = 0.7;
+/** Needed for a scam warning on a loan paper when no line supports it. */
+export const CERTAIN = 0.9;
 export const POSSIBLE = 0.5;
 
 /**

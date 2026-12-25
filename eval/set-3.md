@@ -12,7 +12,7 @@ Live Sarvam results on made-up messages.
 |---|---|---|---|---|---|---|---|
 | en-gas-subsidy | scam | high | secret | 1/1 | yes |  | scam |
 | en-rent-advance | scam | high | pay_first | 1/1 | yes |  | scam |
-| en-court | scam | high | fake_police, threat | 2/2 | yes |  | scam |
+| en-court | scam | high | fake_police, threat | 0/2 | yes |  | scam |
 | en-support-remote | scam | high | secret, remote_app_name | 2/2 | yes |  | scam |
 | en-crypto | scam | high | big_returns | 1/1 | yes |  | scam |
 | en-scholarship | scam | high | pay_first | 1/1 | yes |  | scam |

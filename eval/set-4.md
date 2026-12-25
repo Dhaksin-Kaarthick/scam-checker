@@ -6,17 +6,17 @@ Live Sarvam results on made-up messages.
 - Bad loans that got a warning: 6 of 6
 - Genuine messages with no false alarm: 0 of 0
 - Loan details read correctly: 0 of 0
-- Right kind of advice: 9 of 10
+- Right kind of advice: 10 of 10
 
 | Message | Kind | Result | Signs shown | Quoted | Summary | Loan errors | Advice |
 |---|---|---|---|---|---|---|---|
 | fee-taken-photo | loan | high | loan_penalty, loan_phone_access | 2/2 | yes |  | loan |
 | fee-deducted-app | loan | high | loan_no_rate, loan_phone_access | 1/2 | yes |  | loan |
-| fee-less | loan | high | loan_penalty, loan_no_rate, big_returns | 2/3 | yes |  | scam |
+| fee-less | loan | careful | loan_penalty, loan_no_rate | 1/2 | yes |  | loan |
 | fee-insurance | loan | careful | loan_penalty, loan_no_rate | 1/2 | yes |  | loan |
 | fee-ta | loan | high | loan_no_rate, loan_phone_access | 1/2 | yes |  | loan |
 | fee-hi | loan | high | loan_no_rate, loan_phone_access | 1/2 | yes |  | loan |
 | advance-en | scam | high | pay_first, loan_no_rate | 1/2 | yes |  | scam |
 | advance-insurance | scam | high | pay_first | 1/1 | yes |  | scam |
-| advance-ta | scam | high | pay_first | 1/1 | yes |  | scam |
+| advance-ta | scam | high | pay_first | 1/1 | dropped |  | scam |
 | advance-hi | scam | high | pay_first | 1/1 | yes |  | scam |

@@ -51,6 +51,12 @@ describe("check", () => {
     expect(await ids("sent_first")).toEqual(["pay_first"]);
     expect(await ids("sent_first", 0.6)).toEqual([]);
   });
+  it("needs a line or near certainty for a scam warning on a loan paper", async () => {
+    const signs = async (p: number, line: string) => (await check(TEXT, "en-IN", fake({ is_loan: 0.9, big_returns: p }, line))).findings.length;
+    expect(await signs(0.75, "none")).toBe(0);
+    expect(await signs(0.75, "line_1")).toBe(1);
+    expect(await signs(0.95, "none")).toBe(1);
+  });
   it("makes no unsure claim about a lender", async () => {
     expect((await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_change_terms: 0.6 }))).findings).toEqual([]);
     expect((await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_change_terms: 0.8 }))).findings).toHaveLength(1);

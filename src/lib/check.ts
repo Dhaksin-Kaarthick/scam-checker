@@ -4,7 +4,7 @@ import { runRules } from "./rules";
 import { isLoanSign, SIGNS } from "./signs";
 import { linesOf, numbersIn } from "./text";
 import { safeTranslate, type Language, type Translate } from "./translate";
-import { levelOf, POSSIBLE, SURE, type Level } from "./verdict";
+import { CERTAIN, levelOf, POSSIBLE, SURE, type Level } from "./verdict";
 
 export type Question =
   | { type: "noul"; instructions: string; criteria?: { true: string; false: string } }
@@ -106,11 +106,12 @@ export async function check(text: string, language: Language, services: Services
     isLoan ? readLoan(text, decide).catch((error) => (console.error("Loan terms weren't read:", error), null)) : null,
   ]);
   // A claim about a loan paper needs a line that shows it. So does an unsure weak sign.
-  // Strong message signs are kept without one, to be careful.
+  // Strong message signs are kept without one, to be careful. On a loan paper they must be near
+  // certain, because ordinary loan terms can look a little like a scam.
   const kept = found.filter((id) => {
     const sign = SIGNS[id];
     const unsupported = quotes !== null && !quotes[id] && !sign.absent;
-    const keep = !unsupported || (!isLoanSign(id) && (sign.strong || probabilities[id] >= SURE));
+    const keep = !unsupported || (!isLoanSign(id) && probabilities[id] >= (isLoan ? CERTAIN : sign.strong ? POSSIBLE : SURE));
     if (!keep) delete probabilities[id];
     return keep;
   });
