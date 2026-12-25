@@ -29,10 +29,11 @@ h2:focus { outline: none; }
 
 /* The painted board */
 header { position: relative; background: var(--trim) top / 48px 20px repeat-x, var(--peacock); padding-top: 2rem; text-align: center; color: #fff; }
-.languages { display: flex; justify-content: center; gap: .25rem; }
+.languages { position: relative; z-index: 1; display: flex; justify-content: center; gap: .25rem; }
 .languages button { min-height: 2.75rem; padding: 0 1rem; background: none; border: 0; border-radius: 2rem; color: #fff; font-weight: 600; }
 .languages [aria-pressed="true"] { background: #fff; color: var(--ink); }
-.tailgate { display: flex; align-items: center; justify-content: center; gap: clamp(.25rem, 2.500vw, 2rem); margin-top: .5rem; }
+/* Only paint: the tall lettering reaches over the language buttons and must not catch their clicks. */
+.tailgate { pointer-events: none; user-select: none; display: flex; align-items: center; justify-content: center; gap: clamp(.25rem, 2.500vw, 2rem); margin-top: .5rem; }
 h1 { margin: 0; }
 .name {
   display: block; font-weight: 800; font-size: clamp(4rem, 19vw, 9.5rem); line-height: 1; letter-spacing: -.02em; color: var(--marigold);
