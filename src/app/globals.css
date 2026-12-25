@@ -1,0 +1,90 @@
+/* Drawn like an Indian highway sign: black on yellow, thick rounded borders, big plain lettering. */
+:root {
+  --yellow: #ffcf00;
+  --ink: #161616;
+  --red: #c8102e;
+  --blue: #0b4ea2;
+  --line: #c9c9c4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 400 1.1875rem/1.5 var(--mukta), var(--malar), sans-serif;
+}
+header, main, footer { padding-inline: max(1.25rem, calc((100% - 42rem) / 2)); }
+header { background: var(--yellow); padding-block: 1rem 2rem; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; }
+.name { margin: 0; font-size: 1.75rem; font-weight: 800; }
+h1 { font-size: clamp(2.1rem, 8vw, 3.4rem); line-height: 1.12; font-weight: 800; margin: 1.5rem 0 .75rem; text-wrap: balance; }
+h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 800; margin: 0 0 .5rem; }
+p { margin: 0; overflow-wrap: anywhere; }
+main { padding-block: 1.75rem; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select, .button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h2:focus { outline: none; }
+
+.languages { display: flex; }
+.languages button { min-height: 2.75rem; padding: 0 .8rem; background: none; border: 2px solid var(--ink); margin-left: -2px; font-weight: 600; }
+.languages button:first-child { border-radius: .5rem 0 0 .5rem; }
+.languages button:last-child { border-radius: 0 .5rem .5rem 0; }
+.languages [aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+
+form > label { display: block; font-size: 1.375rem; font-weight: 800; margin-bottom: .5rem; }
+textarea { display: block; width: 100%; padding: .9rem 1rem; border: 3px solid var(--ink); border-radius: .75rem; resize: vertical; background: #fff; }
+textarea::placeholder { color: #666; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3.25rem; padding: .4rem 1.25rem;
+  border: 3px solid var(--ink); border-radius: .75rem; background: #fff; font-weight: 600;
+}
+.button:hover { background: #f3f3ef; }
+.button.main { width: 100%; margin-top: 1rem; min-height: 4rem; background: var(--ink); color: #fff; font-size: 1.375rem; font-weight: 800; }
+.button.main:hover { background: #333; }
+.button.recording { background: var(--red); border-color: var(--red); color: #fff; }
+button:disabled, .button.off { opacity: .55; cursor: default; }
+.button:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bars { display: inline-flex; align-items: center; gap: 3px; height: 1.25rem; }
+.bars i { width: 4px; height: 100%; background: currentColor; border-radius: 2px; transform: scaleY(.15); }
+
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .75rem; }
+.paper { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .25rem .75rem; }
+select, input[type="number"] { min-height: 2.75rem; padding: .25rem .6rem; border: 2px solid var(--ink); border-radius: .5rem; background: #fff; }
+.try { margin-top: 1.75rem; }
+.examples { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.examples button { min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+
+.error { padding: .75rem 1rem; margin-bottom: 1.25rem; border: 2px solid var(--red); border-radius: .5rem; }
+
+/* The result: a road sign with an inner border. */
+.sign { padding: 1.5rem; border-radius: 1.1rem; border: 4px solid; outline: 7px solid var(--board); margin: 7px 7px 2.25rem; background: var(--board); color: var(--letters); }
+.high { --board: var(--red); --letters: #fff; }
+.careful { --board: var(--yellow); --letters: var(--ink); }
+.none { --board: var(--blue); --letters: #fff; }
+.sign h2 { font-size: clamp(1.8rem, 7vw, 2.75rem); line-height: 1.15; text-wrap: balance; }
+.sign .button { margin-top: 1rem; color: var(--ink); border-color: transparent; }
+article section { margin-bottom: 2rem; }
+ol { margin: 0; padding-left: 1.4rem; }
+ol li { padding-left: .25rem; margin-bottom: .4rem; }
+ol li::marker { font-weight: 800; }
+.findings { list-style: none; margin: 0; padding: 0; }
+.findings li { padding: .8rem 0; border-top: 2px solid var(--line); }
+.findings p { font-weight: 600; }
+blockquote { margin: .3rem 0 0; overflow-wrap: anywhere; }
+blockquote::before { content: "“"; }
+blockquote::after { content: "”"; }
+
+.loan dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1rem; }
+.loan dd { margin: 0; font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.loan .rate { grid-column: 1 / -1; padding: .8rem 1.1rem; background: var(--yellow); border-radius: .75rem; }
+.loan .rate dd { font-size: 2.5rem; line-height: 1.15; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; margin-top: .75rem; }
+.fields label { display: flex; flex-direction: column; justify-content: flex-end; }
+.fields input, .fields select { width: 100%; }
+
+footer { padding-block: 1.25rem 2.5rem; font-size: 1rem; }
+footer p { border-top: 2px solid var(--line); padding-top: 1rem; }
