@@ -46,3 +46,10 @@ export function loanCost({ amount, fees, payment, count, period }: LoanTerms): L
   }
   return { received, repaid, extra: repaid - received, yearlyRate: ((low + high) / 2) * PERIODS[period] * 100 };
 }
+
+/** What the same money over the same time would cost extra at a yearly rate in percent. */
+export function extraAtRate(received: number, count: number, period: Period, yearlyRate: number): number {
+  const rate = yearlyRate / 100 / PERIODS[period];
+  if (rate <= 0) return 0;
+  return (received * rate * count) / (1 - (1 + rate) ** -count) - received;
+}

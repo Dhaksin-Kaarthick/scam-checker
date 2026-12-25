@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "./art";
 import { api } from "./browser";
 
 const BARS = [2, 4, 7, 11, 16];
@@ -72,7 +73,7 @@ export function VoiceButton({ words, onText, onError }: { words: Record<"speak" 
       disabled={state === "working"}
       onClick={() => (state === "recording" ? recorder.current?.stop() : start())}
     >
-      {state === "recording" ? <span ref={bars} className="bars" aria-hidden="true">{BARS.map((bar) => <i key={bar} />)}</span> : null}
+      {state === "recording" ? <span ref={bars} className="bars" aria-hidden="true">{BARS.map((bar) => <i key={bar} />)}</span> : <Icon name="mic" />}
       {state === "idle" ? words.speak : state === "recording" ? words.stopSpeaking : words.writing}
     </button>
   );

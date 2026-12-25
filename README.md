@@ -12,7 +12,10 @@ Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Mo
 2. **Warns you clearly:** "Stop", "Be careful" or "No warning signs found". It never says "safe".
 3. **Shows why:** each warning quotes the line it came from.
 4. **Tells you what to do next.**
-5. **Works out what a loan really costs.** For example, ₹50,000 at "20% flat" with a ₹2,500 fee and 12 payments of ₹5,000 really costs about 45.5% a year.
+5. **Marks the risky lines** in your own message, and shares the warning with family on WhatsApp. Your message itself is left out of what is shared.
+6. **Trains your eye** with a short "Real or fake?" game.
+7. **Helps if you already paid:** the 1930 helpline, what to do, and a complaint you can copy. It stays on your phone.
+8. **Works out what a loan really costs,** and compares it with a bank. For example, ₹50,000 at "20% flat" with a ₹2,500 fee and 12 payments of ₹5,000 really costs about 45.5% a year.
 
 ## Sarvam products
 
@@ -55,6 +58,10 @@ What this doesn't show:
 - Summaries were read, not scored. Translations weren't checked.
 
 Reports are in [eval](eval). To repeat a set, run `npm run eval` with the environment variable `SET` set to 1, 2, 3, 4 or 5. Run one set at a time, or Sarvam's rate limit may stop it.
+
+## Design
+
+Ruko is painted like the back of an Indian truck, where bold lettering says STOP and watchful eyes keep harm away. The eyes read your message with you and react to the result. The art is drawn in code. Fonts are Baloo and Mukta by Ek Type.
 
 ## Run it
 
