@@ -21,7 +21,7 @@
 3. Plain code also looks for risky links and screen-sharing apps, in case Prism misses them.
 4. Fixed rules turn the answers into a level.
 5. Prism picks the line that shows each sign.
-6. Sarvam 105B writes a two-sentence summary and reads loan terms. Numbers that aren't in the text are dropped.
+6. Sarvam 105B writes a two-sentence summary. For loans, Prism picks which number in the text is which. (The chat model did this at first, but gave different answers to the same paper.)
 7. Sarvam Translate and Bulbul give the result in the user's language.
 
 ## Approaches considered

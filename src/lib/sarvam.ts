@@ -61,7 +61,7 @@ const decide: Decide = async (state, questions) => {
   return data.answers;
 };
 
-async function chat(system: string, text: string, extra: object = {}): Promise<string> {
+async function chat(system: string, text: string): Promise<string> {
   const data = await post<{ choices: { message: { content: string | null } }[] }>("/v2/chat/completions", {
     model: "sarvam-105b",
     messages: [
@@ -71,27 +71,11 @@ async function chat(system: string, text: string, extra: object = {}): Promise<s
     temperature: 0.1,
     reasoning_effort: "low",
     max_tokens: 3000,
-    ...extra,
   });
   const content = data.choices?.[0]?.message?.content;
   if (!content) throw friendly(502);
   return content;
 }
-
-const nullableNumber = (description: string) => ({ type: ["number", "null"], description });
-const LOAN_SCHEMA = {
-  type: "object",
-  properties: {
-    amount: nullableNumber("Loan amount in rupees, before fees"),
-    fees: nullableNumber("Total fees taken out of the loan before the borrower gets it, in rupees"),
-    payment: nullableNumber("Each repayment or EMI in rupees. If repaid once, the full amount to repay"),
-    count: nullableNumber("Number of repayments. 1 if repaid once"),
-    period: { type: "string", enum: ["day", "week", "fortnight", "month"], description: "Time between repayments, or until a single repayment" },
-    stated_rate: nullableNumber("Yearly interest rate the text states, in percent"),
-  },
-  required: ["amount", "fees", "payment", "count", "period", "stated_rate"],
-  additionalProperties: false,
-};
 
 const live: Services = {
   decide,
@@ -99,12 +83,6 @@ const live: Services = {
     chat(
       "In at most two short, simple English sentences, say what this message, call or paper wants the reader to do or agree to. Say who it claims to be from. Do not judge whether it is real, and give no advice. Use plain text.",
       text,
-    ),
-  readLoan: async (text) =>
-    JSON.parse(
-      await chat("Read the loan terms from the text. Copy numbers as written and use null for anything not stated. Never calculate a value.", text, {
-        response_format: { type: "json_schema", json_schema: { name: "loan_terms", strict: true, schema: LOAN_SCHEMA } },
-      }),
     ),
   translate: async (text, language) =>
     (
@@ -122,7 +100,6 @@ export const services: Services = isMock
   ? {
       decide: mock.decide,
       summarise: async () => mock.summary,
-      readLoan: async () => mock.loan,
       translate: async (text, language) => mock.translate(text, language),
     }
   : live;

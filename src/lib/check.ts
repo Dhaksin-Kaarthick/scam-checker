@@ -1,9 +1,10 @@
-import { termsFrom, type LoanTerms } from "./loan";
+import type { LoanTerms } from "./loan";
+import { readLoan } from "./read-loan";
 import { runRules } from "./rules";
 import { isLoanSign, SIGNS } from "./signs";
 import { linesOf, numbersIn } from "./text";
 import { safeTranslate, type Language, type Translate } from "./translate";
-import { levelOf, POSSIBLE, type Level } from "./verdict";
+import { levelOf, POSSIBLE, SURE, type Level } from "./verdict";
 
 export type Question =
   | { type: "noul"; instructions: string; criteria?: { true: string; false: string } }
@@ -15,8 +16,6 @@ export interface Services {
   decide: Decide;
   /** Writes a short plain-English summary. */
   summarise: (text: string) => Promise<string>;
-  /** Reads loan terms as loose JSON. */
-  readLoan: (text: string) => Promise<unknown>;
   translate: Translate;
 }
 
@@ -34,21 +33,28 @@ export interface CheckResult {
   loan: LoanTerms | null;
 }
 
+/** Shown as empty boxes that the user can fill in. */
+const NO_TERMS: LoanTerms = { amount: null, fees: null, payment: null, count: null, period: "month", statedRate: null };
+
 /** A summary may not reassure the user or bring in numbers that aren't in the text. */
 export function cleanSummary(summary: string, text: string): string {
   const seen = new Set(numbersIn(text));
   if (numbersIn(summary).some((n) => !seen.has(n))) return "";
   if (/\b(safe|genuine|legit\w*|trustworthy|authentic|harmless|not a scam)\b/i.test(summary)) return "";
-  return summary.trim().slice(0, 600);
+  return summary.replace(/\s+/g, " ").trim().slice(0, 600);
 }
 
 export async function check(text: string, language: Language, services: Services): Promise<CheckResult> {
-  const { decide, summarise, readLoan, translate } = services;
+  const { decide, summarise, translate } = services;
   const questions: Record<string, Question> = {
     is_loan: {
       type: "noul",
       instructions: "Is this text a loan offer, a loan agreement or a description of a loan the reader may take or has taken?",
     },
+  };
+  questions.is_advice = {
+    type: "noul",
+    instructions: "Is this text general safety advice or news about scams, which asks the reader for nothing?",
   };
   for (const [id, sign] of Object.entries(SIGNS)) {
     questions[id] = { type: "noul", instructions: sign.question, criteria: { true: sign.yes, false: sign.no } };
@@ -65,21 +71,35 @@ export async function check(text: string, language: Language, services: Services
 
   const isLoan = chance("is_loan") >= POSSIBLE;
   const probabilities: Record<string, number> = {};
-  for (const id of Object.keys(SIGNS)) if (isLoan || !isLoanSign(id)) probabilities[id] = chance(id);
+  for (const [id, sign] of Object.entries(SIGNS)) {
+    const possible = (isLoan || !isLoanSign(id)) && (sign.needs?.test(text) ?? true);
+    if (possible) probabilities[id] = chance(id);
+  }
 
   const found = Object.entries(probabilities)
     .filter(([, p]) => p >= POSSIBLE)
     .sort(([, a], [, b]) => b - a)
     .map(([id]) => id);
-  const rules = runRules(text);
+  // Advice about "digital arrest" names it too. Both answers must agree before the rule is ignored.
+  const onlyAdvice = chance("is_advice") >= SURE && chance("fake_police") < 0.3;
+  const rules = runRules(text).filter(({ id }) => !(id === "digital_arrest" && onlyAdvice));
 
-  const [quotes, rawSummary, rawLoan] = await Promise.all([
+  const [quotes, rawSummary, terms] = await Promise.all([
     findQuotes(text, found, decide),
     summaryTask,
-    isLoan ? readLoan(text).catch(() => null) : null,
+    isLoan ? readLoan(text, decide).catch((error) => (console.error("Loan terms weren't read:", error), null)) : null,
   ]);
+  // A claim about a loan paper needs a line that shows it. So does an unsure weak sign.
+  // Strong message signs are kept without one, to be careful.
+  const kept = found.filter((id) => {
+    const sign = SIGNS[id];
+    const unsupported = quotes !== null && !quotes[id] && !sign.absent;
+    const keep = !unsupported || (!isLoanSign(id) && (sign.strong || probabilities[id] >= SURE));
+    if (!keep) delete probabilities[id];
+    return keep;
+  });
   const findings: Finding[] = [
-    ...found.map((id) => ({ id, label: SIGNS[id].label, quote: quotes[id] ?? null })),
+    ...kept.map((id) => ({ id, label: SIGNS[id].label, quote: quotes?.[id] ?? null })),
     ...rules,
   ];
   const [summary, ...labels] = await Promise.all(
@@ -89,12 +109,12 @@ export async function check(text: string, language: Language, services: Services
     level: levelOf(probabilities, rules.length),
     summary,
     findings: findings.map((finding, i) => ({ ...finding, label: labels[i] })),
-    loan: isLoan ? termsFrom(rawLoan, text) : null,
+    loan: isLoan ? (terms ?? NO_TERMS) : null,
   };
 }
 
-/** Asks which line shows each sign. The model only picks a line, so a quote can't be made up. */
-async function findQuotes(text: string, ids: string[], decide: Decide): Promise<Record<string, string>> {
+/** Asks which line shows each sign. The model only picks a line, so a quote can't be made up. Null if asking failed. */
+async function findQuotes(text: string, ids: string[], decide: Decide): Promise<Record<string, string> | null> {
   const lines = linesOf(text);
   const wanted = ids.filter((id) => !SIGNS[id].absent);
   if (!wanted.length || !lines.length) return {};
@@ -112,6 +132,6 @@ async function findQuotes(text: string, ids: string[], decide: Decide): Promise<
     }
     return quotes;
   } catch {
-    return {}; // The warning still matters without its quote.
+    return null; // The warning still matters without its quote.
   }
 }

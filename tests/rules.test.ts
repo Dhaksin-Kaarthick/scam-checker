@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loanCost, termsFrom, type LoanTerms } from "@/lib/loan";
+import { loanCost, type LoanTerms } from "@/lib/loan";
 import { runRules } from "@/lib/rules";
 import { linesOf, plainBlock } from "@/lib/text";
 import { safeTranslate } from "@/lib/translate";
@@ -11,7 +11,8 @@ describe("levelOf", () => {
   it("needs one strong or three weak likely signs for high", () => {
     expect(levelOf({ secret: 0.7 }, 0)).toBe("high");
     expect(levelOf({ secret: 0.6 }, 0)).toBe("careful");
-    expect(levelOf({ threat: 0.9, link_login: 0.9 }, 0)).toBe("careful");
+    expect(levelOf({ link_login: 0.9, private_contact: 0.9 }, 0)).toBe("careful");
+    expect(levelOf({ threat: 0.9, private_contact: 0.9 }, 0)).toBe("high");
     expect(levelOf({ threat: 0.9, link_login: 0.9, private_contact: 0.9 }, 0)).toBe("high");
   });
   it("lets a rule raise the level even if the model saw nothing", () => {
@@ -40,10 +41,6 @@ describe("loanCost", () => {
     expect(loanCost(loan({ amount: 1200, fees: 1200, payment: 100, count: 12 }))).toBeNull();
     expect(loanCost(loan({ amount: 1200, payment: 10, count: 12 }))).toBeNull();
     expect(loanCost(loan({ amount: 1200, payment: 700, count: 1.5 }))).toBeNull();
-  });
-  it("survives bad model output", () => {
-    expect(termsFrom("nonsense", "x")).toEqual(loan({}));
-    expect(termsFrom({ amount: 999, period: "year" }, "Rs 500")).toEqual(loan({}));
   });
 });
 

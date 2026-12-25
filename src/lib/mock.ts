@@ -11,6 +11,12 @@ const WORDS: Record<string, RegExp> = {
   link_login: /https?:|click/i,
   loan_phone_access: /contacts|photos/i,
   loan_penalty: /per day|daily/i,
+  amount: /loan amount[^\[]*\[/i,
+  fees: /processing fee[^\[]*\[/i,
+  payment: /EMI: Rs \[/i,
+  count: /for \[/i,
+  statedRate: /interest[^\[]*\[/i,
+  period: /monthly/i,
 };
 
 export const decide: Decide = async (state, questions) => {
@@ -24,7 +30,6 @@ export const decide: Decide = async (state, questions) => {
 };
 
 export const summary = "This is a made-up summary, because the app is running in test mode.";
-export const loan = { amount: 50000, fees: 2500, payment: 5000, count: 12, period: "month", stated_rate: 20 };
 export const photoText = "QuickRupee personal loan\nLoan amount: Rs 50,000\nProcessing fee: Rs 2,500, taken from the loan\nInterest: 20% flat per year\nEMI: Rs 5,000 for 12 months\nLate payment charge: Rs 200 per day\nThe app may read your contacts and photos.";
 export const translate = (text: string, language: Language) => `[${language.slice(0, 2)}] ${text}`;
 

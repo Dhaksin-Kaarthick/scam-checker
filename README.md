@@ -16,8 +16,8 @@ Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Mo
 
 | Product | Used for |
 |---|---|
-| Sarvam Prism | Judging each warning sign, and picking the line that shows it |
-| Sarvam 105B | A short summary, and reading loan terms |
+| Sarvam Prism | Judging each warning sign, picking the line that shows it, and finding which number in a loan paper is which |
+| Sarvam 105B | A short summary |
 | Document AI (Parse) | Reading photos |
 | Saaras v4 | Listening to a description of a call |
 | Sarvam Translate | Results in Tamil and Hindi |
@@ -28,8 +28,29 @@ Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Mo
 - Fixed rules turn Prism's probabilities into the result, so no generated text decides it.
 - The model only picks a line number, so a quote can't be made up.
 - If Prism's answer is incomplete, Ruko shows an error, not "no warning signs".
-- Loan maths is plain code. Numbers that aren't in the text are dropped, and you can correct every number.
+- For loans, the model only picks which number in the text is the EMI, the fee and so on. The maths is plain code, and you can correct every number.
 - A summary with a new number, or one that calls the message genuine, is dropped.
+
+## Accuracy
+
+Measured with live Sarvam results on made-up messages in English, Tamil and Hindi. The genuine ones include OTPs, bills and bank alerts that look a lot like scams.
+
+| Messages | Scams warned about | Genuine, no false alarm | Bad loans warned about | Loan details correct |
+|---|---|---|---|---|
+| Set 1, before any fixes | 12 of 12 | 5 of 9 | 3 of 3 | 14 of 20 |
+| Set 2, first run, after fixing what set 1 showed | 12 of 12 | 6 of 9 | 3 of 3 | 20 of 20 |
+| **Set 3, first run, after fixing what set 2 showed** | **9 of 10** | **11 of 11** | **2 of 2** | **14 of 15** |
+
+Set 3 is the fair result, because nothing had been changed after seeing it. The scam it missed asked for a "gate pass" fee before a flat visit. That was fixed afterwards, so later runs don't count as a fair test.
+
+What this doesn't show:
+
+- **The sets are small and made up.** Real scams change all the time, and some will be missed.
+- **Parcel delivery codes still raise an alarm.** Scammers ask for these too, so this was left as it is.
+- **Photos and voice were tried only a few times,** on clean computer-made samples.
+- Summaries and translations were read, not scored.
+
+Reports are in [eval](eval). To repeat a set, run `npm run eval` with the environment variable `SET` set to 1, 2 or 3.
 
 ## Run it
 
@@ -47,7 +68,7 @@ Run the tests with `npm test`.
 
 ## Status
 
-First version. The rules and loan maths are tested, and the screen works in test mode. **It hasn't been run with live Sarvam results yet, so its accuracy isn't known.** The Tamil and Hindi wording still needs checking by fluent speakers.
+Working with live Sarvam results. Still to come: a test on real messages, photos and voices. The Tamil and Hindi wording still needs checking by fluent speakers.
 
 Ruko can be wrong, and it isn't financial or legal advice. If you lost money to fraud in India, call 1930 or report it at [cybercrime.gov.in](https://cybercrime.gov.in).
 

@@ -9,6 +9,8 @@ export interface Sign {
   no: string;
   /** What the user reads. */
   label: string;
+  /** The sign can't be true unless the text matches this. */
+  needs?: RegExp;
   /** The sign is about something missing, so no line can show it. */
   absent?: boolean;
 }
@@ -17,16 +19,16 @@ export interface Sign {
 export const MESSAGE_SIGNS = {
   secret: {
     strong: true,
-    question: "Is the reader asked to give someone an OTP, PIN, CVV or password?",
+    question: "Is the reader asked to give an OTP, PIN, CVV or password to a caller, sender, website or app? Handing a parcel delivery code to the delivery agent at the door does not count",
     yes: "Someone asks the reader to send, read out or type in an OTP, PIN, CVV or password for them",
-    no: "No such request. Only delivering an OTP, or warning the reader not to share it, counts as no",
+    no: "No such request. These count as no: only delivering an OTP, warning the reader not to share it, or a parcel delivery code to give the delivery agent at the door",
     label: "It asks for an OTP, PIN or password. A real bank never asks for these.",
   },
   pay_first: {
     strong: true,
-    question: "Must the reader pay money first in order to receive something?",
-    yes: "The reader must pay a fee, tax or deposit first to get a prize, refund, job, parcel or loan",
-    no: "No advance payment is asked for, or it is an ordinary bill or purchase",
+    question: "Is the reader promised a prize, refund, gift, job, held parcel, approved loan, house visit or release from a case, but told to pay a fee, tax or deposit first to get it?",
+    yes: "Something is promised or held back, such as a prize, refund, job, parcel, loan, house or flat visit, or clearance, and the reader must pay first to get it",
+    no: "No payment is asked for, or the reader is paying for something ordinary: a bill, school fee, recharge, subscription, rent, ticket, shopping or a card due",
     label: "It wants you to pay first to receive something.",
   },
   fake_police: {
@@ -40,7 +42,7 @@ export const MESSAGE_SIGNS = {
     strong: true,
     question: "Is the reader asked to install a screen-sharing app or an app file sent to them?",
     yes: "The reader is asked to install a screen-sharing or remote-control app, or an app file from a link or chat",
-    no: "No such request, or advice not to do this",
+    no: "No such request, advice not to do this, or using a company's own app from the app store",
     label: "It asks you to install an app that could let someone control your phone.",
   },
   upi_receive: {
@@ -59,16 +61,16 @@ export const MESSAGE_SIGNS = {
   },
   family_money: {
     strong: true,
-    question: "Does someone claim to be a relative or friend on a new or unknown number and ask for money?",
-    yes: "The sender claims to be someone the reader knows, on a new or different number, and asks for money",
-    no: "No such claim, or no money is asked for",
+    question: "Does the sender say they are writing from a new, borrowed or different phone or number, and ask for money?",
+    yes: "The sender says their phone or number is new, lost, broken or borrowed, claims to know the reader, and asks for money",
+    no: "The sender says nothing about a new, lost or borrowed phone or number, or asks for no money. A family member simply asking for money counts as no",
     label: "Someone on a new number says they know you and asks for money.",
   },
   threat: {
     strong: false,
-    question: "Does the text push the reader to act very quickly by threatening a loss?",
-    yes: "It threatens a blocked account, power cut, cancelled service or similar loss unless the reader acts very soon",
-    no: "No urgent threat. An ordinary due date counts as no",
+    question: "Does the text threaten a loss that happens today, tonight or within hours unless the reader acts at once?",
+    yes: "It threatens a blocked account, power cut, arrest or similar loss today, tonight, within hours or immediately",
+    no: "No urgent threat. An ordinary bill or reminder that gives a due date days away and says what happens after it counts as no",
     label: "It rushes you with a threat, so that you don't stop to think.",
   },
   link_login: {
@@ -77,6 +79,7 @@ export const MESSAGE_SIGNS = {
     yes: "The reader is asked to use a link in the text to update KYC, log in, claim money or enter details",
     no: "There is no link, or the link is not for this",
     label: "It asks you to use a link to log in or give your details.",
+    needs: /https?:|www\.|\b[\w-]+\.(com|in|co|org|net|info|xyz|top|app|online|site|shop|link|ly|me)\b|link|click|लिंक|क्लिक|லிங்க்|கிளிக்/i,
   },
   private_contact: {
     strong: false,
@@ -84,6 +87,7 @@ export const MESSAGE_SIGNS = {
     yes: "A supposed bank, company or office gives a personal-looking mobile number or WhatsApp to contact",
     no: "No such number is given, or the sender is a private person",
     label: "It gives an ordinary mobile number for a bank, company or office.",
+    needs: /[6-9०-९](?:[\s-]?[\d०-९]){9}|whats\s?app|telegram|wa\.me|t\.me|व्हाट्सऐप|व्हाट्सएप|टेलीग्राम|வாட்ஸ்\s?அப்|டெலிகிராம்/i,
   },
 } satisfies Record<string, Sign>;
 
@@ -102,6 +106,7 @@ export const LOAN_SIGNS = {
     yes: "Signed blank cheques or blank signed papers are required",
     no: "This is not required",
     label: "It asks for signed blank cheques or papers.",
+    needs: /che(que|ck)|blank|காசோலை|வெற்று|செக்|चेक|कोर[ाेी]|ख़?खाली|ब्लैंक/i,
   },
   loan_change_terms: {
     strong: false,

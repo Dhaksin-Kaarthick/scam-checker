@@ -1,5 +1,3 @@
-import { numbersIn } from "./text";
-
 export const PERIODS = { day: 365, week: 365 / 7, fortnight: 365 / 14, month: 12 } as const;
 export type Period = keyof typeof PERIODS;
 
@@ -47,20 +45,4 @@ export function loanCost({ amount, fees, payment, count, period }: LoanTerms): L
     else high = middle;
   }
   return { received, repaid, extra: repaid - received, yearlyRate: ((low + high) / 2) * PERIODS[period] * 100 };
-}
-
-/** Keeps only the terms whose numbers are really in the text. "2 years" also supports 24 months. */
-export function termsFrom(raw: unknown, text: string): LoanTerms {
-  const data = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const seen = new Set(numbersIn(text).map(Number));
-  const read = (key: string) => {
-    const value = data[key];
-    return typeof value === "number" && Number.isFinite(value) && value >= 0 && seen.has(value) ? value : null;
-  };
-  const period = typeof data.period === "string" && Object.hasOwn(PERIODS, data.period) ? (data.period as Period) : "month";
-  const rawCount = data.count;
-  const fromYears = period === "month" && typeof rawCount === "number" && rawCount > 0 && seen.has(rawCount / 12);
-  // A loan repaid all at once is one payment, and papers rarely write that "1" down.
-  const count = fromYears || rawCount === 1 ? (rawCount as number) : read("count");
-  return { amount: read("amount"), fees: read("fees"), payment: read("payment"), count, period, statedRate: read("stated_rate") };
 }

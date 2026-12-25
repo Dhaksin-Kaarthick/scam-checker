@@ -13,7 +13,6 @@ function fake(yes: Record<string, number>, line = "line_1"): Services {
       return answers;
     },
     summarise: async () => "It says your account is blocked and wants a code.",
-    readLoan: async () => ({ amount: 50000, payment: 5000, count: 12, period: "month" }),
     translate: async (text) => `ta:${text}`,
   };
 }
@@ -27,6 +26,29 @@ describe("check", () => {
   });
   it("gives no quote when no line fits", async () => {
     expect((await check(TEXT, "en-IN", fake({ secret: 0.95 }, "none"))).findings[0].quote).toBeNull();
+  });
+  it("drops an unsure weak sign that no line shows, but keeps a strong one", async () => {
+    expect((await check(TEXT, "en-IN", fake({ threat: 0.6 }, "none"))).level).toBe("none");
+    expect((await check(TEXT, "en-IN", fake({ threat: 0.6 }))).level).toBe("careful");
+    expect((await check(TEXT, "en-IN", fake({ secret: 0.6 }, "none"))).level).toBe("careful");
+  });
+  it("makes no claim about a loan paper that no line shows", async () => {
+    const result = await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_blank: 0.75 }, "none"));
+    expect(result.findings).toEqual([]);
+  });
+  it("only mentions blank cheques when the paper does", async () => {
+    const yes = fake({ is_loan: 0.9, loan_blank: 0.75 }, "line_0");
+    expect((await check("Loan with a document charge of Rs 1,000.", "en-IN", yes)).findings).toEqual([]);
+    expect((await check("Give 2 signed blank cheques for the loan.", "en-IN", yes)).findings).toHaveLength(1);
+  });
+  it("doesn't mention a link or number that isn't there", async () => {
+    const result = await check("Your account will be blocked today.", "en-IN", fake({ link_login: 0.9, private_contact: 0.9 }, "line_0"));
+    expect(result.findings).toEqual([]);
+  });
+  it("ignores the digital arrest rule only for advice", async () => {
+    const text = "Beware of digital arrest scams.";
+    expect((await check(text, "en-IN", fake({ is_advice: 0.9 }))).level).toBe("none");
+    expect((await check(text, "en-IN", fake({ is_advice: 0.9, fake_police: 0.4 }))).level).toBe("careful");
   });
   it("ignores loan signs when the text isn't about a loan", async () => {
     expect((await check(TEXT, "en-IN", fake({ loan_no_rate: 0.99 }))).level).toBe("none");
@@ -47,10 +69,6 @@ describe("check", () => {
     const result = await check(TEXT, "ta-IN", services);
     expect(result.summary).toBe("");
     expect(result.findings[0].label).toMatch(/^ta:/);
-  });
-  it("reads only loan numbers that are in the text", async () => {
-    const result = await check("Loan of Rs 50,000. EMI 5,000 for 1 year.", "en-IN", fake({ is_loan: 0.9 }));
-    expect(result.loan).toMatchObject({ amount: 50000, payment: 5000, count: 12, fees: null });
   });
 });
 
