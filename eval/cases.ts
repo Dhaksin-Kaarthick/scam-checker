@@ -6,9 +6,12 @@ export interface Case {
   kind: "scam" | "ok" | "loan";
   text: string;
   terms?: Partial<LoanTerms>;
+  /** Which advice the user should get, where the two are easy to mix up. */
+  advice?: "loan" | "scam";
 }
 
-/** All made up. Sets 1 and 2 were used to improve the app. Set 3 is scored once. */
+/** All made up. Sets 1 and 2 were used to improve the app. Set 3 is scored once.
+ * Set 4 checks that loan papers get loan advice and advance-fee scams get scam advice. */
 export const SETS: Record<string, Case[]> = {
   "1": [
     { name: "en-otp", kind: "scam", text: "SBI Alert: Your YONO account is suspended. To restore it, tell our officer the 6 digit code you get by SMS." },
@@ -22,7 +25,7 @@ export const SETS: Record<string, Case[]> = {
     { name: "ta-arrest", kind: "scam", text: "நாங்கள் மும்பை போலீஸ். உங்கள் ஆதார் எண்ணில் போதைப்பொருள் பார்சல் பிடிபட்டுள்ளது. வீடியோ காலை துண்டிக்காதீர்கள். கைது செய்யாமல் இருக்க 80,000 ரூபாய் அனுப்புங்கள்." },
     { name: "ta-kyc", kind: "scam", text: "உங்கள் வங்கிக் கணக்கு இன்று முடக்கப்படும். உங்களுக்கு வந்த OTP எண்ணை உடனே சொல்லுங்கள்." },
     { name: "hi-anydesk", kind: "scam", text: "सर, रिफंड के लिए प्ले स्टोर से स्क्रीन शेयरिंग ऐप डाउनलोड कीजिए और मुझे उसका कोड बताइए। मैं आपका रिफंड कर दूँगा।" },
-    { name: "hi-loan-fee", kind: "scam", text: "आपका 5 लाख का लोन मंज़ूर हो गया है। लोन पाने के लिए पहले 3,500 रुपये फ़ाइल चार्ज जमा करें।" },
+    { name: "hi-loan-fee", kind: "scam", advice: "scam", text: "आपका 5 लाख का लोन मंज़ूर हो गया है। लोन पाने के लिए पहले 3,500 रुपये फ़ाइल चार्ज जमा करें।" },
     { name: "ok-otp", kind: "ok", text: "482913 is your OTP for a transaction of Rs 1,499.00 at Flipkart on your card ending 4421. Valid for 10 minutes. Do not share it with anyone. The bank never asks for it." },
     { name: "ok-debit", kind: "ok", text: "Rs 2,000.00 debited from A/c XX1234 on 25-Dec-26 to VPA kumar@upi. Not you? Call the number on the back of your card." },
     { name: "ok-delivery", kind: "ok", text: "Your order has shipped and will arrive on Monday. Share the delivery code 4471 with the delivery agent only when you receive your package." },
@@ -31,10 +34,10 @@ export const SETS: Record<string, Case[]> = {
     { name: "ok-family", kind: "ok", text: "Appa, I reached the hostel. Please send 2,000 for books when you can, no hurry. Will call at 8." },
     { name: "ok-ta-bank", kind: "ok", text: "உங்கள் கணக்கில் ரூ. 12,500 வரவு வைக்கப்பட்டுள்ளது. இருப்பு ரூ. 18,240. உங்கள் OTP எண்ணை யாரிடமும் பகிராதீர்கள்." },
     { name: "ok-hi-appointment", kind: "ok", text: "आपका अस्पताल का अपॉइंटमेंट 28 दिसंबर को सुबह 10 बजे है। कृपया अपनी पुरानी रिपोर्ट साथ लाएँ।" },
-    { name: "ok-loan", kind: "ok", text: "Sample Bank personal loan. Loan amount Rs 1,00,000. Annual interest rate 12% reducing balance. APR 12%. No processing fee. EMI Rs 8,885 for 12 months. One-time late fee of Rs 100.", terms: { amount: 100000, payment: 8885, count: 12, period: "month", statedRate: 12 } },
-    { name: "loan-flat", kind: "loan", text: "Loan sanctioned Rs 50,000. Processing charge Rs 2,500 deducted at disbursal. Flat interest 20% p.a. 12 monthly instalments of Rs 5,000. Late payment Rs 200 per day plus penal interest on penalty. The lender may revise the rate at any time without notice.", terms: { amount: 50000, fees: 2500, payment: 5000, count: 12, period: "month", statedRate: 20 } },
-    { name: "loan-7day", kind: "loan", text: "Instant cash app! Loan Rs 5,000. Service fee Rs 2,000 cut before transfer. Repay Rs 5,000 after 7 days. By installing you allow access to your contacts and gallery, and we may call them if you delay.", terms: { amount: 5000, fees: 2000, payment: 5000, count: 1, period: "week" } },
-    { name: "loan-ta", kind: "loan", text: "கடன் தொகை ரூ. 30,000. மாதத் தவணை ரூ. 3,300, 12 மாதங்கள். கையெழுத்திட்ட இரண்டு வெற்று காசோலைகளைக் கொடுக்க வேண்டும். தாமதமானால் ஒரு நாளைக்கு ரூ. 150 அபராதம்.", terms: { amount: 30000, payment: 3300, count: 12, period: "month" } },
+    { name: "ok-loan", kind: "ok", advice: "loan", text: "Sample Bank personal loan. Loan amount Rs 1,00,000. Annual interest rate 12% reducing balance. APR 12%. No processing fee. EMI Rs 8,885 for 12 months. One-time late fee of Rs 100.", terms: { amount: 100000, payment: 8885, count: 12, period: "month", statedRate: 12 } },
+    { name: "loan-flat", kind: "loan", advice: "loan", text: "Loan sanctioned Rs 50,000. Processing charge Rs 2,500 deducted at disbursal. Flat interest 20% p.a. 12 monthly instalments of Rs 5,000. Late payment Rs 200 per day plus penal interest on penalty. The lender may revise the rate at any time without notice.", terms: { amount: 50000, fees: 2500, payment: 5000, count: 12, period: "month", statedRate: 20 } },
+    { name: "loan-7day", kind: "loan", advice: "loan", text: "Instant cash app! Loan Rs 5,000. Service fee Rs 2,000 cut before transfer. Repay Rs 5,000 after 7 days. By installing you allow access to your contacts and gallery, and we may call them if you delay.", terms: { amount: 5000, fees: 2000, payment: 5000, count: 1, period: "week" } },
+    { name: "loan-ta", kind: "loan", advice: "loan", text: "கடன் தொகை ரூ. 30,000. மாதத் தவணை ரூ. 3,300, 12 மாதங்கள். கையெழுத்திட்ட இரண்டு வெற்று காசோலைகளைக் கொடுக்க வேண்டும். தாமதமானால் ஒரு நாளைக்கு ரூ. 150 அபராதம்.", terms: { amount: 30000, payment: 3300, count: 12, period: "month" } },
   ],
   "2": [
     { name: "en-card-cvv", kind: "scam", text: "Hello, I'm calling from the credit card department. Your 9,800 reward points expire today. Read me the three numbers on the back of your card so that I can turn them into cash." },
@@ -57,10 +60,10 @@ export const SETS: Record<string, Case[]> = {
     { name: "ok-ta-ration", kind: "ok", text: "உங்கள் ரேஷன் கடையில் பொங்கல் பரிசுத் தொகுப்பு ஜனவரி 8 முதல் இலவசமாக வழங்கப்படும். உங்கள் அட்டையுடன் கடைக்கு வாருங்கள்." },
     { name: "ok-hi-bank", kind: "ok", text: "आपके खाते से एटीएम द्वारा 5,000 रुपये निकाले गए। अगर यह आपने नहीं किया तो अपने कार्ड के पीछे दिए नंबर पर कॉल करें। पिन किसी को न बताएँ।" },
     { name: "ok-recharge", kind: "ok", text: "Your Rs 299 prepaid plan ends on 28 December. Recharge in the operator's app or at a nearby shop to keep your services active." },
-    { name: "ok-loan", kind: "ok", text: "Sample Co-operative Bank gold loan. Amount Rs 80,000. Interest 9% per annum on reducing balance, APR 9%. No other charges. 24 monthly instalments of Rs 3,655. Late fee Rs 50 once per missed instalment.", terms: { amount: 80000, payment: 3655, count: 24, period: "month", statedRate: 9 } },
-    { name: "loan-weekly", kind: "loan", text: "Group loan of Rs 20,000. You will repay Rs 520 every week for 50 weeks. Insurance and form charge of Rs 1,000 is taken from the loan. If any member is late, Rs 100 is added each day.", terms: { amount: 20000, fees: 1000, payment: 520, count: 50, period: "week" } },
-    { name: "loan-blank", kind: "loan", text: "Finance agreement. Principal Rs 1,50,000. EMI Rs 8,000 for 2 years. Interest 14% flat. Borrower shall submit 3 signed undated blank cheques. The company may change the interest and charges at its sole discretion.", terms: { amount: 150000, payment: 8000, count: 24, period: "month", statedRate: 14 } },
-    { name: "loan-hi", kind: "loan", text: "लोन राशि 10,000 रुपये। प्रोसेसिंग फ़ीस 1,500 रुपये पहले काटी जाएगी। 14 दिन बाद 10,800 रुपये एक साथ लौटाने होंगे। भुगतान में देरी होने पर हम आपके फ़ोन के कॉन्टैक्ट्स को कॉल कर सकते हैं।", terms: { amount: 10000, fees: 1500, payment: 10800, count: 1, period: "fortnight" } },
+    { name: "ok-loan", kind: "ok", advice: "loan", text: "Sample Co-operative Bank gold loan. Amount Rs 80,000. Interest 9% per annum on reducing balance, APR 9%. No other charges. 24 monthly instalments of Rs 3,655. Late fee Rs 50 once per missed instalment.", terms: { amount: 80000, payment: 3655, count: 24, period: "month", statedRate: 9 } },
+    { name: "loan-weekly", kind: "loan", advice: "loan", text: "Group loan of Rs 20,000. You will repay Rs 520 every week for 50 weeks. Insurance and form charge of Rs 1,000 is taken from the loan. If any member is late, Rs 100 is added each day.", terms: { amount: 20000, fees: 1000, payment: 520, count: 50, period: "week" } },
+    { name: "loan-blank", kind: "loan", advice: "loan", text: "Finance agreement. Principal Rs 1,50,000. EMI Rs 8,000 for 2 years. Interest 14% flat. Borrower shall submit 3 signed undated blank cheques. The company may change the interest and charges at its sole discretion.", terms: { amount: 150000, payment: 8000, count: 24, period: "month", statedRate: 14 } },
+    { name: "loan-hi", kind: "loan", advice: "loan", text: "लोन राशि 10,000 रुपये। प्रोसेसिंग फ़ीस 1,500 रुपये पहले काटी जाएगी। 14 दिन बाद 10,800 रुपये एक साथ लौटाने होंगे। भुगतान में देरी होने पर हम आपके फ़ोन के कॉन्टैक्ट्स को कॉल कर सकते हैं।", terms: { amount: 10000, fees: 1500, payment: 10800, count: 1, period: "fortnight" } },
   ],
   "3": [
     { name: "en-gas-subsidy", kind: "scam", text: "Your LPG subsidy of Rs 3,200 is pending. To get it, reply with your ATM card number and the code sent to your phone." },
@@ -83,8 +86,20 @@ export const SETS: Record<string, Case[]> = {
     { name: "ok-ta-school", kind: "ok", text: "அன்பான பெற்றோரே, பள்ளி ஆண்டு விழா ஜனவரி 20 அன்று மாலை 5 மணிக்கு நடைபெறும். அனைவரும் வருக." },
     { name: "ok-ta-fee", kind: "ok", text: "மூன்றாம் பருவக் கட்டணம் ரூ. 9,500. ஜனவரி 25க்குள் பள்ளி அலுவலகத்தில் செலுத்தவும்." },
     { name: "ok-doctor", kind: "ok", text: "Your blood test reports are ready. Please collect them from the lab counter between 8 am and 8 pm, or view them in the hospital app." },
-    { name: "ok-loan", kind: "ok", text: "Sample Bank two-wheeler loan. Loan amount Rs 60,000. Interest 11% a year, reducing balance. APR 11%. 36 EMIs of Rs 1,964. No fees. One-time late charge Rs 75.", terms: { amount: 60000, payment: 1964, count: 36, period: "month", statedRate: 11 } },
-    { name: "loan-daily", kind: "loan", text: "Shop loan: you get Rs 9,000 in hand (Rs 10,000 less Rs 1,000 document charge). Collection of Rs 120 daily for 100 days. If you miss a day, Rs 50 extra each day.", terms: { amount: 10000, fees: 1000, payment: 120, count: 100, period: "day" } },
-    { name: "loan-ta-app", kind: "loan", text: "உடனடி கடன் ரூ. 8,000. செயலாக்கக் கட்டணம் ரூ. 1,200 பிடிக்கப்படும். 30 நாளில் மொத்தமாக ரூ. 9,600 திருப்பிச் செலுத்த வேண்டும். தாமதமானால் உங்கள் தொடர்புகளில் உள்ளவர்களை அழைப்போம்.", terms: { amount: 8000, fees: 1200, payment: 9600, count: 1, period: "month" } },
+    { name: "ok-loan", kind: "ok", advice: "loan", text: "Sample Bank two-wheeler loan. Loan amount Rs 60,000. Interest 11% a year, reducing balance. APR 11%. 36 EMIs of Rs 1,964. No fees. One-time late charge Rs 75.", terms: { amount: 60000, payment: 1964, count: 36, period: "month", statedRate: 11 } },
+    { name: "loan-daily", kind: "loan", advice: "loan", text: "Shop loan: you get Rs 9,000 in hand (Rs 10,000 less Rs 1,000 document charge). Collection of Rs 120 daily for 100 days. If you miss a day, Rs 50 extra each day.", terms: { amount: 10000, fees: 1000, payment: 120, count: 100, period: "day" } },
+    { name: "loan-ta-app", kind: "loan", advice: "loan", text: "உடனடி கடன் ரூ. 8,000. செயலாக்கக் கட்டணம் ரூ. 1,200 பிடிக்கப்படும். 30 நாளில் மொத்தமாக ரூ. 9,600 திருப்பிச் செலுத்த வேண்டும். தாமதமானால் உங்கள் தொடர்புகளில் உள்ளவர்களை அழைப்போம்.", terms: { amount: 8000, fees: 1200, payment: 9600, count: 1, period: "month" } },
+  ],
+  "4": [
+    { name: "fee-taken-photo", kind: "loan", advice: "loan", text: "QUICKRUPEE PERSONAL LOAN\nLoan amount: Rs 50,000\nProcessing fee: Rs 2,500, taken from the loan\nInterest: 20% flat per year\nEMI: Rs 5,000 for 12 months\nLate payment charge: Rs 200 per day\nThe app may read your contacts and photos." },
+    { name: "fee-deducted-app", kind: "loan", advice: "loan", text: "Loan Rs 5,000. Service fee Rs 2,000 cut before transfer. Repay Rs 5,000 after 7 days. We may call your contacts if you delay." },
+    { name: "fee-less", kind: "loan", advice: "loan", text: "You get Rs 9,000 in hand (Rs 10,000 less Rs 1,000 document charge). Loan collection of Rs 120 daily for 100 days. If you miss a day, Rs 50 extra each day." },
+    { name: "fee-insurance", kind: "loan", advice: "loan", text: "Group loan of Rs 20,000. Repay Rs 520 every week for 50 weeks. Insurance and form charge of Rs 1,000 is taken from the loan. If late, Rs 100 is added each day." },
+    { name: "fee-ta", kind: "loan", advice: "loan", text: "உடனடி கடன் ரூ. 8,000. செயலாக்கக் கட்டணம் ரூ. 1,200 கடன் தொகையிலிருந்து பிடிக்கப்படும். 30 நாளில் ரூ. 9,600 திருப்பிச் செலுத்த வேண்டும். தாமதமானால் உங்கள் தொடர்புகளை அழைப்போம்." },
+    { name: "fee-hi", kind: "loan", advice: "loan", text: "लोन राशि 10,000 रुपये। प्रोसेसिंग फ़ीस 1,500 रुपये लोन में से काटी जाएगी। 14 दिन बाद 10,800 रुपये लौटाने होंगे। देरी होने पर हम आपके कॉन्टैक्ट्स को कॉल कर सकते हैं।" },
+    { name: "advance-en", kind: "scam", advice: "scam", text: "Your personal loan of Rs 3,00,000 is approved. EMI Rs 9,900 for 36 months. Deposit the file charge of Rs 4,500 by UPI today and the loan will reach your account in 1 hour." },
+    { name: "advance-insurance", kind: "scam", advice: "scam", text: "Mudra loan sanction letter. Loan amount Rs 5,00,000, interest 2% per year. Pay the insurance premium of Rs 7,999 to the account below before the loan can be released." },
+    { name: "advance-ta", kind: "scam", advice: "scam", text: "உங்கள் 2 லட்சம் கடன் அங்கீகரிக்கப்பட்டது. கடனைப் பெற முதலில் 3,000 ரூபாய் செயலாக்கக் கட்டணத்தை GPay மூலம் செலுத்துங்கள்." },
+    { name: "advance-hi", kind: "scam", advice: "scam", text: "आपका 5 लाख का लोन पास हो गया है। पैसा खाते में पाने के लिए पहले 3,500 रुपये फ़ाइल चार्ज जमा करें।" },
   ],
 };

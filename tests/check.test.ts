@@ -36,6 +36,21 @@ describe("check", () => {
     const result = await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_blank: 0.75 }, "none"));
     expect(result.findings).toEqual([]);
   });
+  it("tells a fee cut from the loan apart from one sent first", async () => {
+    const ids = async (loanFee: string, p = 0.9) => {
+      const services = fake({ is_loan: 0.9, pay_first: p });
+      const first = services.decide;
+      services.decide = async (state, questions) => {
+        const answers = await first(state, questions);
+        if (answers.loan_fee) answers.loan_fee = { type: "choice", choice: loanFee };
+        return answers;
+      };
+      return (await check(TEXT, "en-IN", services)).findings.map((f) => f.id);
+    };
+    expect(await ids("deducted")).toEqual([]);
+    expect(await ids("sent_first")).toEqual(["pay_first"]);
+    expect(await ids("sent_first", 0.6)).toEqual([]);
+  });
   it("makes no unsure claim about a lender", async () => {
     expect((await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_change_terms: 0.6 }))).findings).toEqual([]);
     expect((await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_change_terms: 0.8 }))).findings).toHaveLength(1);

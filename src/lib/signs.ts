@@ -28,7 +28,7 @@ export const MESSAGE_SIGNS = {
     strong: true,
     question: "Is the reader promised a prize, refund, gift, job, held parcel, approved loan, house visit or release from a case, but told to pay a fee, tax or deposit first to get it?",
     yes: "Something is promised or held back, such as a prize, refund, job, parcel, loan, house or flat visit, or clearance, and the reader must pay first to get it",
-    no: "No payment is asked for, or the reader is paying for something ordinary: a bill, school fee, recharge, subscription, rent, ticket, shopping or a card due",
+    no: "No payment is asked for, a loan's fee is only deducted from the loan money, or the reader is paying for something ordinary: a bill, school fee, recharge, subscription, rent, ticket, shopping or a card due",
     label: "It wants you to pay first to receive something.",
   },
   fake_police: {

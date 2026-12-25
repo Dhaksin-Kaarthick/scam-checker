@@ -52,6 +52,15 @@ export async function check(text: string, language: Language, services: Services
       instructions: "Is this text a loan offer, a loan agreement or a description of a loan the reader may take or has taken?",
     },
   };
+  questions.loan_fee = {
+    type: "choice",
+    instructions: "If this is about a loan, how is a processing, service, file, insurance or similar fee collected before the loan is given?",
+    criteria: {
+      deducted: "It is cut or deducted from the loan money, so the borrower receives less",
+      sent_first: "The borrower must send, deposit or transfer it themselves before the loan is given or released",
+      none: "No such fee is mentioned, or how it is collected isn't stated",
+    },
+  };
   questions.is_advice = {
     type: "noul",
     instructions: "Is this text general safety advice or news about scams, which asks the reader for nothing?",
@@ -70,11 +79,17 @@ export async function check(text: string, language: Language, services: Services
   };
 
   const isLoan = chance("is_loan") >= POSSIBLE;
+  const fee = answers.loan_fee;
+  const feeSentFirst = fee?.type !== "choice" || fee.choice === "sent_first";
   const probabilities: Record<string, number> = {};
   for (const [id, sign] of Object.entries(SIGNS)) {
     const possible = (isLoan || !isLoanSign(id)) && (sign.needs?.test(text) ?? true);
-    // A claim about what a lender may do needs a surer answer than a warning about a message.
-    if (possible && (!isLoanSign(id) || chance(id) >= SURE)) probabilities[id] = chance(id);
+    // On a loan paper every warning needs a surer answer: a claim about a lender must be right,
+    // and ordinary loan terms can look a little like a scam message.
+    if (!possible || (isLoan && chance(id) < SURE)) continue;
+    // A fee cut from the loan is a cost, not a "pay first" scam.
+    if (id === "pay_first" && isLoan && !feeSentFirst) continue;
+    probabilities[id] = chance(id);
   }
 
   const found = Object.entries(probabilities)
