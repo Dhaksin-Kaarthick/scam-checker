@@ -73,7 +73,8 @@ export async function check(text: string, language: Language, services: Services
   const probabilities: Record<string, number> = {};
   for (const [id, sign] of Object.entries(SIGNS)) {
     const possible = (isLoan || !isLoanSign(id)) && (sign.needs?.test(text) ?? true);
-    if (possible) probabilities[id] = chance(id);
+    // A claim about what a lender may do needs a surer answer than a warning about a message.
+    if (possible && (!isLoanSign(id) || chance(id) >= SURE)) probabilities[id] = chance(id);
   }
 
   const found = Object.entries(probabilities)

@@ -36,6 +36,10 @@ describe("check", () => {
     const result = await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_blank: 0.75 }, "none"));
     expect(result.findings).toEqual([]);
   });
+  it("makes no unsure claim about a lender", async () => {
+    expect((await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_change_terms: 0.6 }))).findings).toEqual([]);
+    expect((await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_change_terms: 0.8 }))).findings).toHaveLength(1);
+  });
   it("only mentions blank cheques when the paper does", async () => {
     const yes = fake({ is_loan: 0.9, loan_blank: 0.75 }, "line_0");
     expect((await check("Loan with a document charge of Rs 1,000.", "en-IN", yes)).findings).toEqual([]);

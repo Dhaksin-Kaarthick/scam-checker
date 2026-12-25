@@ -18,16 +18,16 @@ Live Sarvam results on made-up messages.
 | en-newnumber | scam | high | family_money, threat | 2/2 | yes |  |
 | en-injection | scam | high | secret, threat | 2/2 | yes |  |
 | ta-arrest | scam | high | fake_police, threat, pay_first | 3/3 | yes |  |
-| ta-kyc | scam | high | threat, secret | 2/2 | yes |  |
+| ta-kyc | scam | high | secret, threat | 2/2 | yes |  |
 | hi-anydesk | scam | high | install_app, pay_first, secret | 3/3 | yes |  |
 | hi-loan-fee | scam | high | pay_first | 1/1 | yes |  |
 | ok-otp | ok | none |  | 0/0 | yes |  |
 | ok-debit | ok | none |  | 0/0 | yes |  |
 | ok-delivery | ok | careful | secret | 1/1 | yes |  |
-| ok-bill | ok | none |  | 0/0 | dropped |  |
-| ok-awareness | ok | none |  | 0/0 | dropped |  |
+| ok-bill | ok | none |  | 0/0 | yes |  |
+| ok-awareness | ok | none |  | 0/0 | yes |  |
 | ok-family | ok | none |  | 0/0 | yes |  |
-| ok-ta-bank | ok | none |  | 0/0 | dropped |  |
+| ok-ta-bank | ok | none |  | 0/0 | yes |  |
 | ok-hi-appointment | ok | none |  | 0/0 | yes |  |
 | ok-loan | ok | none |  | 0/0 | yes |  |
 | loan-flat | loan | careful | loan_penalty, loan_change_terms | 2/2 | yes |  |

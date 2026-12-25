@@ -48,7 +48,8 @@ What this doesn't show:
 - **The sets are small and made up.** Real scams change all the time, and some will be missed.
 - **Parcel delivery codes still raise an alarm.** Scammers ask for these too, so this was left as it is.
 - **Photos and voice were tried only a few times,** on clean computer-made samples.
-- Summaries and translations were read, not scored.
+- **Extra warnings weren't scored.** A risky message can still show a warning that doesn't fit, next to the right ones.
+- Summaries were read, not scored. Translations weren't checked.
 
 Reports are in [eval](eval). To repeat a set, run `npm run eval` with the environment variable `SET` set to 1, 2 or 3.
 

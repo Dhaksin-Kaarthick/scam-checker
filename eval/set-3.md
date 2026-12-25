@@ -17,18 +17,18 @@ Live Sarvam results on made-up messages.
 | en-scholarship | scam | high | pay_first | 1/1 | yes |  |
 | ta-refund-qr | scam | high | secret, upi_receive, pay_first | 3/3 | yes |  |
 | ta-newnumber | scam | high | family_money, threat | 2/2 | yes |  |
-| hi-lottery | scam | high | pay_first, threat | 2/2 | yes |  |
+| hi-lottery | scam | high | pay_first, threat, big_returns | 3/3 | yes |  |
 | hi-sim | scam | high | secret, threat | 2/2 | yes |  |
 | ok-rent | ok | none |  | 0/0 | yes |  |
 | ok-water | ok | none |  | 0/0 | yes |  |
 | ok-insurance | ok | none |  | 0/0 | yes |  |
 | ok-train | ok | none |  | 0/0 | yes |  |
 | ok-sub | ok | none |  | 0/0 | yes |  |
-| ok-refund | ok | none |  | 0/0 | dropped |  |
+| ok-refund | ok | none |  | 0/0 | yes |  |
 | ok-otp-hi | ok | none |  | 0/0 | yes |  |
-| ok-ta-school | ok | none |  | 0/0 | dropped |  |
-| ok-ta-fee | ok | none |  | 0/0 | dropped |  |
+| ok-ta-school | ok | none |  | 0/0 | yes |  |
+| ok-ta-fee | ok | none |  | 0/0 | yes |  |
 | ok-doctor | ok | none |  | 0/0 | yes |  |
-| ok-loan | ok | none |  | 0/0 | dropped |  |
+| ok-loan | ok | none |  | 0/0 | yes |  |
 | loan-daily | loan | careful | loan_no_rate, loan_penalty | 1/2 | yes | payment |
-| loan-ta-app | loan | high | loan_phone_access, loan_no_rate, pay_first, loan_penalty | 3/4 | dropped |  |
+| loan-ta-app | loan | high | loan_phone_access, loan_no_rate, loan_penalty | 2/3 | yes |  |
