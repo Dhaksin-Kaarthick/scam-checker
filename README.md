@@ -2,6 +2,8 @@
 
 **Wait. Check before you pay.** Ruko ("stop" in Hindi) checks a message, a phone call or a loan paper for warning signs, and explains them aloud in English, Tamil or Hindi.
 
+**Try it:** https://ruko-scam-checker.vercel.app
+
 Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Money track.
 
 ## What it does
