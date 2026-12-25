@@ -1,6 +1,9 @@
 import type { Language } from "@/lib/translate";
 
 const en = {
+  recording: "Add a recording",
+  hearing: "Listening… {done} of {total}",
+  cutShort: "Only the first 4 minutes were used. Add the rest separately.",
   navCheck: "Check",
   navPractise: "Practise",
   navLoan: "Loan cost",
@@ -56,6 +59,9 @@ const en = {
 export type More = typeof en;
 
 const ta: More = {
+  recording: "பதிவைச் சேர்க்க",
+  hearing: "கேட்கிறது… {done} / {total}",
+  cutShort: "முதல் 4 நிமிடங்கள் மட்டுமே பயன்படுத்தப்பட்டன. மீதியைத் தனியாகச் சேருங்கள்.",
   navCheck: "சரிபார்",
   navPractise: "பயிற்சி",
   navLoan: "கடன் செலவு",
@@ -110,6 +116,9 @@ const ta: More = {
 };
 
 const hi: More = {
+  recording: "रिकॉर्डिंग जोड़ें",
+  hearing: "सुना जा रहा है… {done} / {total}",
+  cutShort: "सिर्फ़ पहले 4 मिनट इस्तेमाल हुए। बाक़ी हिस्सा अलग से जोड़ें।",
   navCheck: "जाँचें",
   navPractise: "अभ्यास",
   navLoan: "लोन का ख़र्च",

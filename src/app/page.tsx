@@ -5,9 +5,9 @@ import { markText } from "@/lib/mark";
 import { MAX_TEXT } from "@/lib/text";
 import { LANGUAGES, type Language } from "@/lib/translate";
 import { Eye, Icon, Lotus, type Mood } from "./art";
-import { api, sendJson, toPage } from "./browser";
+import { api, readRecording, sendJson, toPage } from "./browser";
 import { EXAMPLE_LOAN, LoanCard } from "./loan-card";
-import { MORE } from "./more-words";
+import { fill, MORE } from "./more-words";
 import { Paid } from "./paid";
 import { Practise } from "./practise";
 import { VoiceButton } from "./voice-button";
@@ -23,7 +23,8 @@ export default function Page() {
   const [language, setLanguage] = useState<Language>("en-IN");
   const [paper, setPaper] = useState<Language>("en-IN");
   const [text, setText] = useState("");
-  const [busy, setBusy] = useState<"" | "photo" | "check">("");
+  const [busy, setBusy] = useState<"" | "photo" | "recording" | "check">("");
+  const [heard, setHeard] = useState({ done: 0, total: 0 });
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [voice, setVoice] = useState<"" | "loading" | "playing">("");
@@ -93,6 +94,20 @@ export default function Page() {
       setError((e as Error).message);
     }
     URL.revokeObjectURL(url);
+    setBusy("");
+  }
+
+  async function hearRecording(file: File) {
+    setError("");
+    setHeard({ done: 0, total: 0 });
+    setBusy("recording");
+    try {
+      const { text: said, shortened } = await readRecording(file, (done, total) => setHeard({ done, total }));
+      setText(said.slice(0, MAX_TEXT));
+      if (shortened || said.length > MAX_TEXT) setError(more.cutShort);
+    } catch (e) {
+      setError((e as Error).message);
+    }
     setBusy("");
   }
 
@@ -240,6 +255,21 @@ export default function Page() {
             </div>
             <div className="ways">
               <VoiceButton words={words} onText={(said) => setText((old) => (old ? `${old}\n${said}` : said).slice(0, MAX_TEXT))} onError={setError} />
+              <label className={busy ? "button off" : "button"}>
+                <Icon name="wave" />
+                {busy === "recording" ? fill(more.hearing, { done: heard.done, total: heard.total || "…" }) : more.recording}
+                <input
+                  type="file"
+                  accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus,.aac,.amr,.3gp"
+                  className="hidden"
+                  disabled={busy !== ""}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) void hearRecording(file);
+                  }}
+                />
+              </label>
               <label className={busy ? "button off" : "button"}>
                 <Icon name="camera" />
                 {busy === "photo" ? words.reading : words.photo}

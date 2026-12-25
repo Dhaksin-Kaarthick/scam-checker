@@ -6,8 +6,9 @@ export const POST = (request: Request) =>
     const form = await request.formData().catch(() => null);
     const audio = form?.get("audio");
     if (!(audio instanceof File) || audio.size === 0 || audio.size > 4 * 1024 * 1024) throw bad("I couldn't hear anything. Please try again.");
-    checkLimit(request, "listen", 40);
+    checkLimit(request, "listen", 60);
     const text = await listen(audio);
-    if (!text) throw bad("I couldn't hear any words. Please try again.");
+    // One part of a longer recording may be silent.
+    if (!text && form?.get("part") !== "1") throw bad("I couldn't hear any words. Please try again.");
     return { text };
   });

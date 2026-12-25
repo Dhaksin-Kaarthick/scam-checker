@@ -8,7 +8,7 @@ Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Mo
 
 ## What it does
 
-1. **Takes what you have:** paste a message, say what the caller told you, or photograph a paper.
+1. **Takes what you have:** paste a message, say what the caller told you, add a call recording (up to 4 minutes), or photograph a paper.
 2. **Warns you clearly:** "Stop", "Be careful" or "No warning signs found". It never says "safe".
 3. **Shows why:** each warning quotes the line it came from.
 4. **Tells you what to do next.**
@@ -24,7 +24,7 @@ Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Mo
 | Sarvam Prism | Judging each warning sign, picking the line that shows it, and finding which number in a loan paper is which |
 | Sarvam 105B | A short summary |
 | Document AI (Parse) | Reading photos |
-| Saaras v4 | Listening to a description of a call |
+| Saaras v4 | Listening to a description of a call, or to a call recording |
 | Sarvam Translate | Results in Tamil and Hindi |
 | Bulbul v4 Flash | Reading the result aloud |
 

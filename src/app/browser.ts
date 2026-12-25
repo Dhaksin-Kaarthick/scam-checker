@@ -1,4 +1,5 @@
 /** Small helpers that only run in the browser. */
+import { isSilent, partsOf, RATE, toWav } from "@/lib/recording";
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
@@ -14,6 +15,45 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const sendJson = <T>(path: string, body: object) =>
   api<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+const MAX_MINUTES = 4;
+
+/** Turns a call recording or voice note into text, a part at a time. */
+export async function readRecording(file: File, onProgress: (done: number, total: number) => void): Promise<{ text: string; shortened: boolean }> {
+  if (file.size > 40 * 1024 * 1024) throw new Error("That recording is too large. Try a shorter one, up to 4 minutes.");
+  const context = new OfflineAudioContext(1, 1, RATE);
+  const sound = await file.arrayBuffer().then((data) => context.decodeAudioData(data)).catch(() => {
+    throw new Error("This browser can't open that recording. Try an MP3, M4A, WAV or OGG file.");
+  });
+  // Both sides of a call can be on separate channels, so they are mixed.
+  const samples = new Float32Array(sound.length);
+  for (let channel = 0; channel < sound.numberOfChannels; channel++) {
+    const data = sound.getChannelData(channel);
+    for (let i = 0; i < samples.length; i++) samples[i] += data[i] / sound.numberOfChannels;
+  }
+  const limit = MAX_MINUTES * 60 * RATE;
+  const kept = samples.subarray(0, limit);
+  const parts = partsOf(kept).filter(([start, end]) => !isSilent(kept.subarray(start, end)));
+  const texts: string[] = [];
+  let next = 0;
+  let done = 0;
+  onProgress(0, parts.length);
+  await Promise.all(
+    Array.from({ length: 3 }, async () => {
+      while (next < parts.length) {
+        const i = next++;
+        const form = new FormData();
+        form.set("audio", toWav(kept.subarray(...parts[i])), "part.wav");
+        form.set("part", "1");
+        texts[i] = (await api<{ text: string }>("/api/listen", { method: "POST", body: form })).text;
+        onProgress(++done, parts.length);
+      }
+    }),
+  );
+  const text = texts.filter(Boolean).join("\n");
+  if (!text) throw new Error("I couldn't hear any words in that recording. Try a clearer one.");
+  return { text, shortened: samples.length > limit };
+}
 
 /** Redraws a picture as an upright JPEG that is small enough to upload. */
 export async function toPage(source: string, quarterTurns = 0): Promise<Blob> {
