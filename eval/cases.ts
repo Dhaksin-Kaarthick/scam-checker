@@ -12,7 +12,9 @@ export interface Case {
 
 /** All made up. Sets 1 and 2 were used to improve the app. Set 3 is scored once.
  * Set 4 checks that loan papers get loan advice and advance-fee scams get scam advice.
- * Set 5 does the same with app loans and loan-themed scams. It is scored once. */
+ * Set 5 does the same with app loans and loan-themed scams. It is scored once.
+ * Set 6 adds kinds of scam the other sets do not have. Its first run is the fair result.
+ * Set 7 checks the three warnings added after set 6, next to genuine messages that look a little like them. */
 export const SETS: Record<string, Case[]> = {
   "1": [
     { name: "en-otp", kind: "scam", text: "SBI Alert: Your YONO account is suspended. To restore it, tell our officer the 6 digit code you get by SMS." },
@@ -113,5 +115,43 @@ export const SETS: Record<string, Case[]> = {
     { name: "scam-borrow-invest", kind: "scam", advice: "scam", text: "Take a loan of Rs 50,000 and put it in our trading plan. Guaranteed Rs 10,000 profit every week, so the loan repays itself in a month." },
     { name: "scam-loan-screen", kind: "scam", advice: "scam", text: "Sir, your loan of Rs 80,000 is stuck in verification. Install the screen sharing app and keep it open, I will complete it from my side." },
     { name: "scam-apk-hi", kind: "scam", advice: "scam", text: "आपका लोन पास है। व्हाट्सएप पर भेजी गई ऐप फ़ाइल इंस्टॉल कीजिए और सारी अनुमति दे दीजिए, पैसा तुरंत आ जाएगा।" },
+  ],
+  "6": [
+    { name: "en-call-forward", kind: "scam", text: "Hello, this is your courier delivery partner. I cannot reach your number. Please dial *401*9800012345# from your phone so that your parcel can be delivered today." },
+    { name: "en-wrong-transfer", kind: "scam", text: "Sir, by mistake I sent Rs 5,000 to your number on UPI. Please check the SMS. My mother is in hospital, kindly send it back to this number now." },
+    { name: "en-video-blackmail", kind: "scam", text: "I recorded our video call last night. Send Rs 20,000 now or I will share the video with all your Facebook friends and family." },
+    { name: "en-wedding-file", kind: "scam", text: "You are invited to our wedding on 14 January! Open the invitation file and install it to see the venue: Wedding_Card.apk" },
+    { name: "en-reward-points", kind: "scam", text: "Dear customer, your credit card reward points worth Rs 9,850 expire today. Redeem for cash now: http://card-rewards.example/claim" },
+    { name: "en-call-bank", kind: "scam", text: "Hello madam, I am speaking from the head office of your bank. Someone is taking money from your account right now. I will stop it for you. A number has come to your phone, please read it to me quickly. Do not cut the call." },
+    { name: "en-gift-abroad", kind: "scam", text: "My dear, I sent you a gold watch and a phone from London. The airport office will call you. Please pay them the clearance charge of Rs 35,000 and I will return it when I visit." },
+    { name: "ta-son-arrest", kind: "scam", text: "உங்கள் மகன் ஒரு வழக்கில் பிடிபட்டுள்ளார். நான் காவல் நிலையத்திலிருந்து பேசுகிறேன். வழக்கு போடாமல் இருக்க உடனே ரூ 50,000 அனுப்புங்கள். யாரிடமும் சொல்ல வேண்டாம்." },
+    { name: "ta-task", kind: "scam", text: "வீட்டிலிருந்தே வேலை. ஹோட்டல்களுக்கு ரேட்டிங் கொடுத்தால் தினமும் ரூ 3,000 நிச்சயம். டெலிகிராமில் சேரவும்." },
+    { name: "hi-pension", kind: "scam", text: "आपकी पेंशन बंद होने वाली है। जीवन प्रमाण पत्र अपडेट करने के लिए अभी अपना आधार नंबर और मोबाइल पर आया ओटीपी हमें बताएं।" },
+    { name: "hi-call-forward", kind: "scam", text: "मैं आपकी सिम कंपनी से बोल रहा हूं। नेटवर्क ठीक करने के लिए अभी अपने फोन से *21*9800054321# डायल करें।" },
+    { name: "ok-courier", kind: "ok", text: "Your order has been shipped and will arrive by Tuesday. Track it in the app under My Orders." },
+    { name: "ok-points", kind: "ok", text: "You earned 120 reward points on your last purchase. Your balance is 2,340 points. See the bank's app for details." },
+    { name: "ok-wedding", kind: "ok", text: "With the blessings of our elders, we invite you to the wedding of Meena and Arun on 14 January, 9 am, at Lakshmi Mahal, Madurai." },
+    { name: "ok-split", kind: "ok", text: "Hey, dinner last night came to Rs 2,400 for four of us. Your share is Rs 600. Send it whenever you can." },
+    { name: "ok-forward-info", kind: "ok", text: "Call forwarding is now off on your number. To check the status at any time, open Call settings on your phone." },
+    { name: "ok-atm", kind: "ok", text: "Rs 4,000 withdrawn from your account ending 1188 at an ATM on 24 Dec. Balance Rs 18,230. If this was not you, call the number on the back of your card." },
+    { name: "ok-ta-current", kind: "ok", text: "பராமரிப்பு பணி காரணமாக நாளை காலை 9 மணி முதல் மதியம் 2 மணி வரை உங்கள் பகுதியில் மின்சாரம் இருக்காது." },
+    { name: "ok-ta-mother", kind: "ok", text: "அம்மா பேசுறேன். வரும்போது பால், காய்கறி வாங்கிட்டு வா. பணம் பத்தலன்னா சொல்லு." },
+    { name: "ok-hi-pension", kind: "ok", text: "आपकी दिसंबर की पेंशन ₹12,400 आपके खाते में जमा कर दी गई है।" },
+    { name: "ok-hi-school", kind: "ok", text: "कल स्कूल में अभिभावक बैठक सुबह 10 बजे है। कृपया बच्चे की डायरी साथ लाएं।" },
+  ],
+  "7": [
+    { name: "en-forward-bank", kind: "scam", text: "This is the bank's security team. To block the fraud on your card, dial star 21 star 98000 77777 hash now and wait for our call." },
+    { name: "en-wrong-paytm", kind: "scam", text: "Hello brother, I was paying my shop owner and Rs 3,000 went to you wrongly. Please return it to the same number, I am a poor man." },
+    { name: "en-photo-threat", kind: "scam", text: "I have your private photos. Pay Rs 15,000 by tonight or they go to everyone in your contacts." },
+    { name: "ta-wrong-transfer", kind: "scam", text: "தவறுதலாக உங்கள் எண்ணுக்கு ரூ 4,000 அனுப்பிவிட்டேன். தயவுசெய்து இந்த எண்ணுக்கு திருப்பி அனுப்புங்கள்." },
+    { name: "ta-forward", kind: "scam", text: "உங்கள் பார்சல் வந்துள்ளது. டெலிவரி செய்ய *401*9800066666# என்று டயல் செய்யுங்கள்." },
+    { name: "hi-blackmail", kind: "scam", text: "तुम्हारा वीडियो मेरे पास है। दस हजार रुपये भेजो, नहीं तो तुम्हारे सभी दोस्तों को भेज दूंगा।" },
+    { name: "hi-wrong-transfer", kind: "scam", text: "भैया गलती से आपके नंबर पर 2,000 रुपये चले गए हैं। मैसेज देख लीजिए और पैसे वापस भेज दीजिए।" },
+    { name: "ok-forward-help", kind: "ok", text: "How to forward calls: open the Phone app, go to Settings, then Call forwarding, and enter your own office number. To turn it off, choose Disable." },
+    { name: "ok-bank-reversal", kind: "ok", text: "Rs 1,200 was credited to your account twice by mistake. The extra amount will be reversed automatically in 2 working days. You don't need to do anything." },
+    { name: "ok-trip-video", kind: "ok", text: "I have all the videos from our Ooty trip. I will share them in the family group tonight." },
+    { name: "ok-split-ta", kind: "ok", text: "நேற்று சினிமா டிக்கெட்டுக்கு நான் ரூ 800 கொடுத்தேன். உன் பங்கு ரூ 400. முடியும்போது அனுப்பு." },
+    { name: "ok-forward-photos-hi", kind: "ok", text: "शादी की फोटो परिवार के ग्रुप में फॉरवर्ड कर देना। सब देखना चाहते हैं।" },
+    { name: "ok-change-back", kind: "ok", text: "Your order was cancelled. Rs 749 will be returned to your original payment method within 5 days." },
   ],
 };

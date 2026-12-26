@@ -37,8 +37,16 @@ async function call<T>(path: string, init: RequestInit, timeoutMs = 45_000): Pro
         signal: AbortSignal.timeout(timeoutMs),
         cache: "no-store",
       });
-    } catch {
-      throw new SarvamError("Sarvam took too long to answer. Please try again.", 504);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "TimeoutError") throw new SarvamError("Sarvam took too long to answer. Please try again.", 504);
+      // The connection dropped, which is usually brief. The cause says why, and holds no user text.
+      const cause = error instanceof Error ? (error.cause as { code?: string } | undefined) : undefined;
+      console.error(`Sarvam ${path.split("?")[0]} connection failed: ${cause?.code ?? String(error)}`);
+      if (attempt < 2) {
+        await wait(500 * (attempt + 1));
+        continue;
+      }
+      throw new SarvamError("Couldn't reach Sarvam. Please try again.", 502);
     }
     if (response.ok) return (await response.json()) as T;
     if (response.status === 429 && attempt < 2) {

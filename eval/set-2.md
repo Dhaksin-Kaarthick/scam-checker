@@ -11,7 +11,7 @@ Live Sarvam results on made-up messages.
 | Message | Kind | Result | Signs shown | Quoted | Summary | Loan errors | Advice |
 |---|---|---|---|---|---|---|---|
 | en-card-cvv | scam | high | threat, secret | 2/2 | yes |  | scam |
-| en-traffic-apk | scam | high | install_app, app_file | 2/2 | yes |  | scam |
+| en-traffic-apk | scam | high | install_app, fake_police, app_file | 2/3 | yes |  | scam |
 | en-customs | scam | high | fake_police, threat, pay_first | 3/3 | yes |  | scam |
 | en-stocks | scam | high | big_returns | 1/1 | yes |  | scam |
 | en-refund-collect | scam | high | upi_receive, pay_first | 2/2 | yes |  | scam |
@@ -33,4 +33,4 @@ Live Sarvam results on made-up messages.
 | ok-loan | ok | none |  | 0/0 | yes |  | loan |
 | loan-weekly | loan | careful | loan_penalty, loan_no_rate | 1/2 | yes |  | loan |
 | loan-blank | loan | high | loan_blank, loan_change_terms | 2/2 | yes |  | loan |
-| loan-hi | loan | high | loan_no_rate, loan_phone_access | 1/2 | yes |  | loan |
+| loan-hi | loan | high | loan_phone_access, loan_no_rate | 1/2 | yes |  | loan |

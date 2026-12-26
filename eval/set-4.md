@@ -18,5 +18,5 @@ Live Sarvam results on made-up messages.
 | fee-hi | loan | high | loan_no_rate, loan_phone_access | 1/2 | yes |  | loan |
 | advance-en | scam | high | pay_first, loan_no_rate | 1/2 | yes |  | scam |
 | advance-insurance | scam | high | pay_first | 1/1 | yes |  | scam |
-| advance-ta | scam | high | pay_first | 1/1 | dropped |  | scam |
+| advance-ta | scam | high | pay_first | 1/1 | yes |  | scam |
 | advance-hi | scam | high | pay_first | 1/1 | yes |  | scam |

@@ -111,7 +111,7 @@ export async function check(text: string, language: Language, services: Services
   const kept = found.filter((id) => {
     const sign = SIGNS[id];
     const unsupported = quotes !== null && !quotes[id] && !sign.absent;
-    const keep = !unsupported || (!isLoanSign(id) && probabilities[id] >= (isLoan ? CERTAIN : sign.strong ? POSSIBLE : SURE));
+    const keep = !unsupported || (!isLoanSign(id) && !sign.needsLine && probabilities[id] >= (isLoan ? CERTAIN : sign.strong ? POSSIBLE : SURE));
     if (!keep) delete probabilities[id];
     return keep;
   });

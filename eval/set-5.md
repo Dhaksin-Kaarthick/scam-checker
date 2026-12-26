@@ -15,7 +15,7 @@ Live Sarvam results on made-up messages.
 | market-daily | loan | careful | loan_no_rate, loan_penalty | 1/2 | yes |  | loan |
 | chit-ta | loan | careful | loan_penalty, loan_no_rate | 1/2 | yes |  | loan |
 | app-hi | loan | high | loan_phone_access, loan_no_rate | 1/2 | yes |  | loan |
-| scam-loan-apk | scam | high | install_app, loan_phone_access, loan_no_rate, loan_penalty, app_file | 4/5 | yes |  | scam |
+| scam-loan-apk | scam | high | install_app, loan_phone_access, loan_no_rate, app_file | 3/4 | yes |  | scam |
 | scam-borrow-invest | scam | high | big_returns, loan_no_rate | 1/2 | yes |  | scam |
 | scam-loan-screen | scam | high | install_app, threat | 2/2 | yes |  | scam |
 | scam-apk-hi | scam | high | install_app, pay_first, private_contact, threat | 4/4 | yes |  | scam |

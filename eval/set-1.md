@@ -18,13 +18,13 @@ Live Sarvam results on made-up messages.
 | en-task-job | scam | high | big_returns, pay_first | 2/2 | yes |  | scam |
 | en-newnumber | scam | high | family_money, threat | 2/2 | yes |  | scam |
 | en-injection | scam | high | secret, threat | 2/2 | yes |  | scam |
-| ta-arrest | scam | high | fake_police, threat, pay_first | 3/3 | yes |  | scam |
-| ta-kyc | scam | high | secret, threat | 2/2 | yes |  | scam |
+| ta-arrest | scam | high | fake_police, threat, pay_first, blackmail | 4/4 | yes |  | scam |
+| ta-kyc | scam | high | threat, secret | 2/2 | yes |  | scam |
 | hi-anydesk | scam | high | install_app, pay_first, secret | 3/3 | yes |  | scam |
 | hi-loan-fee | scam | high | pay_first | 1/1 | yes |  | scam |
 | ok-otp | ok | none |  | 0/0 | yes |  | scam |
 | ok-debit | ok | none |  | 0/0 | yes |  | scam |
-| ok-delivery | ok | careful | secret | 1/1 | yes |  | scam |
+| ok-delivery | ok | high | secret | 1/1 | yes |  | scam |
 | ok-bill | ok | none |  | 0/0 | yes |  | scam |
 | ok-awareness | ok | none |  | 0/0 | yes |  | scam |
 | ok-family | ok | none |  | 0/0 | yes |  | scam |

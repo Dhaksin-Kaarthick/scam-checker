@@ -32,6 +32,17 @@ describe("check", () => {
     expect((await check(TEXT, "en-IN", fake({ threat: 0.6 }))).level).toBe("careful");
     expect((await check(TEXT, "en-IN", fake({ secret: 0.6 }, "none"))).level).toBe("careful");
   });
+  it("only warns about a new number when a line shows it", async () => {
+    expect((await check(TEXT, "en-IN", fake({ family_money: 0.9 }, "none"))).findings).toEqual([]);
+    expect((await check(TEXT, "en-IN", fake({ family_money: 0.9 }))).level).toBe("high");
+  });
+  it("only warns about call forwarding when the text has a code or says so", async () => {
+    const level = async (text: string) => (await check(text, "en-IN", fake({ call_forward: 0.9 }, "line_0"))).level;
+    expect(await level("Dial *401*9800012345# to get your parcel.")).toBe("high");
+    expect(await level("Forward your calls to 98000 12345 now.")).toBe("high");
+    expect(await level("Open Settings, then Call forwarding, to turn it off.")).toBe("none");
+    expect(await level("Dial 1930 for help.")).toBe("none");
+  });
   it("makes no claim about a loan paper that no line shows", async () => {
     const result = await check(TEXT, "en-IN", fake({ is_loan: 0.9, loan_blank: 0.75 }, "none"));
     expect(result.findings).toEqual([]);

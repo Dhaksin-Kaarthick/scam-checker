@@ -45,8 +45,11 @@ Measured with live Sarvam results on made-up messages in English, Tamil and Hind
 | Set 1, before any fixes | 12 of 12 | 5 of 9 | 3 of 3 | 14 of 20 |
 | Set 2, first run, after fixing what set 1 showed | 12 of 12 | 6 of 9 | 3 of 3 | 20 of 20 |
 | **Set 3, first run, after fixing what set 2 showed** | **9 of 10** | **11 of 11** | **2 of 2** | **14 of 15** |
+| **Set 6, first run, new kinds of scam** | **10 of 11** | **10 of 10** | – | – |
 
-Set 3 is the fair result, because nothing had been changed after seeing it. The scam it missed asked for a "gate pass" fee before a flat visit. That was fixed afterwards, so later runs don't count as a fair test.
+Sets 3 and 6 are the fair results, because nothing had been changed after seeing them. Set 3 missed a "gate pass" fee before a flat visit. Set 6 missed someone who "sent money by mistake" and wanted it back, and gave only a mild warning for blackmail and for one of the two call-forwarding codes. All of these were fixed afterwards, so later runs don't count as a fair test.
+
+Set 7 checks the three warnings added after set 6. On its first run it caught 7 of 7 scams, but raised a mild false alarm on 1 of 6 genuine messages (a note on how to forward calls), which was then fixed.
 
 What this doesn't show:
 
@@ -57,7 +60,7 @@ What this doesn't show:
 - **Extra warnings weren't scored.** A risky message can still show a warning that doesn't fit, next to the right ones.
 - Summaries were read, not scored. Translations weren't checked.
 
-Reports are in [eval](eval). To repeat a set, run `npm run eval` with the environment variable `SET` set to 1, 2, 3, 4 or 5. Run one set at a time, or Sarvam's rate limit may stop it.
+Reports are in [eval](eval). To repeat a set, run `npm run eval` with the environment variable `SET` set to a number from 1 to 7. Run one set at a time, or Sarvam's rate limit may stop it.
 
 ## Design
 

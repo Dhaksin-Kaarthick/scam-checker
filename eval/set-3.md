@@ -12,11 +12,11 @@ Live Sarvam results on made-up messages.
 |---|---|---|---|---|---|---|---|
 | en-gas-subsidy | scam | high | secret | 1/1 | yes |  | scam |
 | en-rent-advance | scam | high | pay_first | 1/1 | yes |  | scam |
-| en-court | scam | high | fake_police, threat | 0/2 | yes |  | scam |
+| en-court | scam | high | fake_police, threat | 2/2 | yes |  | scam |
 | en-support-remote | scam | high | secret, remote_app_name | 2/2 | yes |  | scam |
 | en-crypto | scam | high | big_returns | 1/1 | yes |  | scam |
 | en-scholarship | scam | high | pay_first | 1/1 | yes |  | scam |
-| ta-refund-qr | scam | high | secret, upi_receive, pay_first | 3/3 | yes |  | scam |
+| ta-refund-qr | scam | high | secret, upi_receive, wrong_transfer, pay_first | 4/4 | yes |  | scam |
 | ta-newnumber | scam | high | family_money, threat | 2/2 | yes |  | scam |
 | hi-lottery | scam | high | pay_first, threat | 2/2 | yes |  | scam |
 | hi-sim | scam | high | secret, threat | 2/2 | yes |  | scam |

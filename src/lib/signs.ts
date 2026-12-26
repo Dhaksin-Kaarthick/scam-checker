@@ -13,6 +13,8 @@ export interface Sign {
   needs?: RegExp;
   /** The sign is about something missing, so no line can show it. */
   absent?: boolean;
+  /** Only shown with a line from the text, however sure Prism is. */
+  needsLine?: boolean;
 }
 
 /** Warning signs looked for in every text. */
@@ -65,6 +67,33 @@ export const MESSAGE_SIGNS = {
     yes: "The sender says their phone or number is new, lost, broken or borrowed, claims to know the reader, and asks for money",
     no: "The sender says nothing about a new, lost or borrowed phone or number, or asks for no money. A family member simply asking for money counts as no",
     label: "Someone on a new number says they know you and asks for money.",
+    needsLine: true,
+  },
+  wrong_transfer: {
+    strong: true,
+    question: "Does the sender claim they sent the reader money by mistake and ask the reader to send it back?",
+    yes: "The sender says money reached the reader by mistake and asks the reader to return it",
+    no: "No such claim, a bank says it will reverse the money by itself, or a friend asks for a share of a cost or an ordinary debt",
+    label: "It says money came to you by mistake and asks you to send it back. Check your real balance first, and let the bank return it.",
+    needsLine: true,
+  },
+  blackmail: {
+    strong: true,
+    question: "Does the sender threaten to share or publish private photos, videos or secrets of the reader unless the reader pays or obeys?",
+    yes: "The sender threatens to share private photos, videos or secrets unless paid or obeyed",
+    no: "No such threat. A threat of arrest or a police case, sharing ordinary photos or videos, or advice about blackmail counts as no",
+    label: "It threatens to share private photos or videos. Paying usually brings more demands.",
+    needsLine: true,
+  },
+  call_forward: {
+    strong: true,
+    question: "Does a caller or message push the reader to dial a star code such as *21* or *401* followed by someone else's phone number, or to forward their calls?",
+    yes: "The reader is told to dial a star code with a phone number, or to forward calls, for a parcel, network, bank or similar reason",
+    no: "No such instruction, or it only explains how to use, check or turn off call forwarding on one's own phone",
+    label: "It asks you to dial a code that can send your calls, and OTP calls, to someone else.",
+    // A star code, written or spoken, or the word "forward" together with a phone number.
+    needs: /\*\s*\d{2,3}\s*\*|\bstar\b|स्टार|ஸ்டார்|(?=[\s\S]*(?:forward|फ़ॉरवर्ड|फॉरवर्ड|ஃபார்வர்ட்|பார்வர்ட்))(?=[\s\S]*[6-9](?:[\s-]?\d){9})/i,
+    needsLine: true,
   },
   threat: {
     strong: false,
