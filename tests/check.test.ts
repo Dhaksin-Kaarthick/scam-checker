@@ -35,6 +35,7 @@ describe("check", () => {
   it("only warns about a new number when a line shows it", async () => {
     expect((await check(TEXT, "en-IN", fake({ family_money: 0.9 }, "none"))).findings).toEqual([]);
     expect((await check(TEXT, "en-IN", fake({ family_money: 0.9 }))).level).toBe("high");
+    expect(await check(TEXT, "en-IN", fake({ wrong_transfer: 0.55 }))).toMatchObject({ level: "none", findings: [] });
   });
   it("only warns about call forwarding when the text has a code or says so", async () => {
     const level = async (text: string) => (await check(text, "en-IN", fake({ call_forward: 0.9 }, "line_0"))).level;
@@ -100,11 +101,11 @@ describe("check", () => {
   it("fails instead of saying nothing was found when an answer is missing", async () => {
     await expect(check(TEXT, "en-IN", { ...fake({}), decide: async () => ({}) })).rejects.toThrow();
   });
-  it("still works when the summary fails, and translates labels", async () => {
+  it("still works when the summary fails, and uses the stored translation of a warning", async () => {
     const services = { ...fake({ secret: 0.95 }), summarise: async () => Promise.reject(new Error("busy")) };
     const result = await check(TEXT, "ta-IN", services);
     expect(result.summary).toBe("");
-    expect(result.findings[0].label).toMatch(/^ta:/);
+    expect(result.findings[0].label).toContain("உண்மையான வங்கி இவற்றை ஒருபோதும் கேட்காது");
   });
 });
 

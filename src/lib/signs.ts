@@ -92,7 +92,7 @@ export const MESSAGE_SIGNS = {
     no: "No such instruction, or it only explains how to use, check or turn off call forwarding on one's own phone",
     label: "It asks you to dial a code that can send your calls, and OTP calls, to someone else.",
     // A star code, written or spoken, or the word "forward" together with a phone number.
-    needs: /\*\s*\d{2,3}\s*\*|\bstar\b|स्टार|ஸ்டார்|(?=[\s\S]*(?:forward|फ़ॉरवर्ड|फॉरवर्ड|ஃபார்வர்ட்|பார்வர்ட்))(?=[\s\S]*[6-9](?:[\s-]?\d){9})/i,
+    needs: /\*\s*\d{2,3}\s*\*|\bstar\b|स्टार|ஸ்டார்|స్టార్|ಸ್ಟಾರ್|സ്റ്റാർ|স্টার|સ્ટાર|ਸਟਾਰ|ଷ୍ଟାର|(?=[\s\S]*(?:forward|फ़ॉरवर्ड|फॉरवर्ड|ஃபார்வர்ட்|பார்வர்ட்|ఫార్వర్డ్|ಫಾರ್ವರ್ಡ್|ഫോർവേഡ്|ഫോർവേർഡ്|ফরওয়ার্ড|ફોરવર્ડ|ਫਾਰਵਰਡ|ଫରୱାର୍ଡ))(?=[\s\S]*[6-9](?:[\s-]?\d){9})/i,
     needsLine: true,
   },
   threat: {
@@ -100,7 +100,7 @@ export const MESSAGE_SIGNS = {
     question: "Does the text threaten a loss that happens today, tonight or within hours unless the reader acts at once?",
     yes: "It threatens a blocked account, power cut, arrest or similar loss today, tonight, within hours or immediately",
     no: "No urgent threat. An ordinary bill or reminder that gives a due date days away and says what happens after it counts as no",
-    label: "It rushes you with a threat, so that you don't stop to think.",
+    label: "It threatens you and hurries you, to leave you no time to think.",
   },
   link_login: {
     strong: false,
@@ -108,7 +108,7 @@ export const MESSAGE_SIGNS = {
     yes: "The reader is asked to use a link in the text to update KYC, log in, claim money or enter details",
     no: "There is no link, or the link is not for this",
     label: "It asks you to use a link to log in or give your details.",
-    needs: /https?:|www\.|\b[\w-]+\.(com|in|co|org|net|info|xyz|top|app|online|site|shop|link|ly|me)\b|link|click|लिंक|क्लिक|லிங்க்|கிளிக்/i,
+    needs: /https?:|www\.|\b[\w-]+\.(com|in|co|org|net|info|xyz|top|app|online|site|shop|link|ly|me)\b|link|click|लिंक|क्लिक|லிங்க்|கிளிக்|లింక్|క్లిక్|ಲಿಂಕ್|ಕ್ಲಿಕ್|ലിങ്ക|ക്ലിക്ക|লিংক|লিঙ্ক|ক্লিক|લિંક|ક્લિક|ਲਿੰਕ|ਕਲਿੱਕ|ਕਲਿਕ|ଲିଙ୍କ|କ୍ଲିକ/i,
   },
   private_contact: {
     strong: false,
@@ -116,7 +116,7 @@ export const MESSAGE_SIGNS = {
     yes: "A supposed bank, company or office gives a personal-looking mobile number or WhatsApp to contact",
     no: "No such number is given, or the sender is a private person",
     label: "It gives an ordinary mobile number for a bank, company or office.",
-    needs: /[6-9०-९](?:[\s-]?[\d०-९]){9}|whats\s?app|telegram|wa\.me|t\.me|व्हाट्सऐप|व्हाट्सएप|टेलीग्राम|வாட்ஸ்\s?அப்|டெலிகிராம்/i,
+    needs: /[6-9६-९৬-৯੬-੯૬-૯୬-୯௬-௯౬-౯೬-೯൬-൯](?:[\s-]?\p{Nd}){9}|whats\s?app|telegram|wa\.me|t\.me|व्हाट्सऐप|व्हाट्सएप|टेलीग्राम|வாட்ஸ்\s?அப்|டெலிகிராம்|వాట్సాప్|టెలిగ్రామ్|ವಾಟ್ಸ್\s?ಆಪ್|ವಾಟ್ಸಾಪ್|ವಾಟ್ಸಪ್|ಟೆಲಿಗ್ರಾಂ|വാട്[\p{L}\p{M}]*പ്പ|ടെലിഗ്രാം|व्हॉट्सअ[ॅ]?प|হোয়াটসঅ্যাপ|টেলিগ্রাম|વોટ્સએપ|વ્હોટ્સએપ|ટેલિગ્રામ|ਵਟਸਐਪ|ਵੱਟਸਐਪ|ਵਟਸਐਪ|ਟੈਲੀਗ੍ਰਾਮ|ହ୍ୱାଟସ୍?ଆପ|ଟେଲିଗ୍ରାମ/iu,
   },
 } satisfies Record<string, Sign>;
 
@@ -135,7 +135,7 @@ export const LOAN_SIGNS = {
     yes: "Signed blank cheques or blank signed papers are required",
     no: "This is not required",
     label: "It asks for signed blank cheques or papers.",
-    needs: /che(que|ck)|blank|காசோலை|வெற்று|செக்|चेक|कोर[ाेी]|ख़?खाली|ब्लैंक/i,
+    needs: /che(que|ck)|blank|காசோலை|வெற்று|செக்|चेक|कोर[ाेी]|ख़?खाली|ब्लैंक|कोऱ्या|చెక్కు|చెక్|ఖాళీ|ಚೆಕ್|ಖಾಲಿ|ചെക്ക|ബ്ലാങ്ക്|চেক|ফাঁকা|ব্ল্যাঙ্ক|ચેક|કોર[ાોી]|ખાલી|ਚੈੱ?ਕ|\u0A16\u0A3C?ਾਲੀ|\u0A59ਾਲੀ|ਕੋਰੇ|ଚେକ|ଖାଲି/i,
   },
   loan_change_terms: {
     strong: false,

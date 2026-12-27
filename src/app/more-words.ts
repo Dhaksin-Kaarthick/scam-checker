@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/translate";
+import { TRANSLATED } from "./languages";
 
 const en = {
   recording: "Add a recording",
@@ -172,11 +173,11 @@ const hi: More = {
   slogan: "दूरी बनाए रखें। पहले पूछें, फिर पैसे दें।",
 };
 
-export const MORE: Record<Language, More> = { "en-IN": en, "ta-IN": ta, "hi-IN": hi };
+export const MORE: Record<Language, More> = { "en-IN": en, "ta-IN": ta, "hi-IN": hi, ...TRANSLATED.more };
 export const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (all, key: string) => String(values[key] ?? all));
 
-/** Made-up messages for the practice game. */
-export const ROUNDS: { fake: boolean; text: Record<Language, string>; why: Record<Language, string> }[] = [
+type First = "en-IN" | "ta-IN" | "hi-IN";
+const FIRST_ROUNDS: { fake: boolean; text: Record<First, string>; why: Record<First, string> }[] = [
   {
     fake: true,
     text: {
@@ -256,3 +257,10 @@ export const ROUNDS: { fake: boolean; text: Record<Language, string>; why: Recor
     },
   },
 ];
+
+/** Made-up messages for the practice game. */
+export const ROUNDS: { fake: boolean; text: Record<Language, string>; why: Record<Language, string> }[] = FIRST_ROUNDS.map(({ fake, text, why }, i) => ({
+  fake,
+  text: { ...text, ...TRANSLATED.round(i, "text") },
+  why: { ...why, ...TRANSLATED.round(i, "why") },
+}));

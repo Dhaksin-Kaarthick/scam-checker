@@ -2,7 +2,7 @@
 
 **Why:** people, especially parents and grandparents, lose savings to fake KYC messages, "digital arrest" calls and loans whose real cost is hidden. They often have nobody to ask at that moment.
 
-**What:** paste a message, describe a call by voice, or photograph a loan paper. See and hear, in English, Tamil or Hindi, whether it shows warning signs, which line shows them and what to do next. For loans, see the real yearly cost.
+**What:** paste a message, describe a call by voice, or photograph a loan paper. See and hear, in 11 Indian languages, whether it shows warning signs, which line shows them and what to do next. For loans, see the real yearly cost.
 
 **Track:** Save More Money, Sarvam Year-End Hackathon (Dec 25 to 30, 2026).
 

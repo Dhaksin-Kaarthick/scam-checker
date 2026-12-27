@@ -8,13 +8,15 @@
   --pink: #ff5d8f;
   --ink: #161616;
   --line: #cfd8da;
-  --display: var(--baloo), var(--thambi), sans-serif;
+  /* One Baloo for each script. The body text shares the newer ones, so each language loads one file. */
+  --scripts: var(--tammudu), var(--tamma), var(--chettan), var(--da), var(--bhai), var(--paaji), var(--bhaina), sans-serif;
+  --display: var(--baloo), var(--thambi), var(--scripts);
   /* A strip of painted triangles and dots. */
   --trim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20'%3E%3Cpath fill='%23c9182f' d='M0 0h48v20H0z'/%3E%3Cpath fill='%23ffb912' d='M0 20 12 3l12 17zM24 20 36 3l12 17z'/%3E%3Cpath fill='%230f7a43' d='M6 20l6-9 6 9zM30 20l6-9 6 9z'/%3E%3Ccircle cx='24' cy='6' r='3.200' fill='%23fff'/%3E%3Ccircle cx='0' cy='6' r='3.200' fill='%23fff'/%3E%3Ccircle cx='48' cy='6' r='3.200' fill='%23fff'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; }
 html { background: var(--peacock-dark); scrollbar-color: var(--marigold) var(--peacock-dark); }
-body { margin: 0; color: var(--ink); background: var(--peacock); font: 400 1.1875rem/1.5 var(--mukta), var(--malar), sans-serif; accent-color: var(--red); caret-color: var(--red); }
+body { margin: 0; color: var(--ink); background: var(--peacock); font: 400 1.1875rem/1.5 var(--mukta), var(--malar), var(--scripts); accent-color: var(--red); caret-color: var(--red); }
 ::selection { background: var(--pink); color: var(--ink); }
 header, main, footer { padding-inline: max(1rem, calc((100% - 62rem) / 2)); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; }
@@ -29,10 +31,9 @@ h2:focus { outline: none; }
 
 /* The painted board */
 header { position: relative; background: var(--trim) top / 48px 20px repeat-x, var(--peacock); padding-top: 2rem; text-align: center; color: #fff; }
-.languages { position: relative; z-index: 1; display: flex; justify-content: center; gap: .25rem; }
-.languages button { min-height: 2.75rem; padding: 0 1rem; background: none; border: 0; border-radius: 2rem; color: #fff; font-weight: 600; }
-.languages [aria-pressed="true"] { background: #fff; color: var(--ink); }
-/* Only paint: the tall lettering reaches over the language buttons and must not catch their clicks. */
+.languages { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; }
+.languages select { min-height: 3rem; padding: 0 .75rem; background: #fff; color: var(--ink); border: 2px solid var(--marigold); border-radius: .75rem; font-weight: 600; }
+/* Only paint: the tall lettering reaches over the language menu and must not catch their clicks. */
 .tailgate { pointer-events: none; user-select: none; display: flex; align-items: center; justify-content: center; gap: clamp(.25rem, 2.500vw, 2rem); margin-top: .5rem; }
 h1 { margin: 0; }
 .name {
@@ -94,7 +95,7 @@ textarea::placeholder { color: #5f6769; opacity: 1; }
 .pair .button { font: 700 1.375rem/1.2 var(--display); min-height: 4.25rem; }
 button:disabled, .button.off { cursor: default; }
 .button:disabled, .button.off { background: #e3e9ea; border-color: #e3e9ea; color: #4d5759; }
-nav button:disabled, .languages button:disabled { opacity: .75; }
+nav button:disabled, .languages select:disabled { opacity: .75; }
 .button:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .link { min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--peacock); font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .link:disabled { color: #5f6769; }
@@ -178,7 +179,7 @@ footer p { margin-inline: auto; }
   .urgent .pair { grid-template-columns: 1fr; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ways > :first-child { grid-column: 1 / -1; }
-  .ways .button { padding-inline: .6rem; }
+  .ways .button { padding-inline: .5rem; gap: .4rem; font-size: 1rem; overflow-wrap: anywhere; }
   .actions .button { flex: 1 1 100%; }
 }
 @media (max-width: 21rem) {

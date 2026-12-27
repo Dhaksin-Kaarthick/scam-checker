@@ -13,7 +13,7 @@ Indian families, especially parents and grandparents, who have just received a s
 Ruko ("stop" in Hindi) checks a message, a described call or a photographed paper for warning signs, explains them aloud, and says what to do next. Success is someone pausing before they pay.
 
 ## Positioning
-Every warning quotes the exact line that caused it, a loan's real yearly cost is worked out from the paper, and it all works by voice in English, Tamil and Hindi.
+Every warning quotes the exact line that caused it, a loan's real yearly cost is worked out from the paper, and it all works by voice in 11 Indian languages, English included.
 
 ## Capabilities and Constraints
 - Results are "Stop", "Be careful" or "No warning signs found". Never "safe".
@@ -25,4 +25,4 @@ Every warning quotes the exact line that caused it, a loan's real yearly cost is
 Accuracy reports on made-up messages in `eval/`. No real users, testimonials or partners: do not invent any.
 
 ## Accessibility & Inclusion
-Older readers: large text, large targets, strong contrast, plain words, full Tamil and Hindi. Never rely on colour alone.
+Older readers: large text, large targets, strong contrast, plain words, and every screen in all 11 languages. Never rely on colour alone.

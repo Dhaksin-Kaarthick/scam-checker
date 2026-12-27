@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/check";
 import { markText } from "@/lib/mark";
 import { MAX_TEXT } from "@/lib/text";
-import { LANGUAGES, type Language } from "@/lib/translate";
+import { isLanguage, LANGUAGES, pickFrom, type Language } from "@/lib/translate";
 import { Eye, Icon, Lotus, type Mood } from "./art";
 import { api, readRecording, sendJson, toPage } from "./browser";
+import { errorIn, EXTRA } from "./extra-words";
 import { EXAMPLE_LOAN, LoanCard } from "./loan-card";
 import { fill, MORE } from "./more-words";
 import { Paid } from "./paid";
@@ -16,6 +17,7 @@ import { EXAMPLES, RESULT, stepsFor, WORDS } from "./words";
 type Result = CheckResult & { mock: boolean; language: Language; text: string; id: number };
 const VIEWS = { check: "navCheck", practise: "navPractise", loan: "navLoan", paid: "navPaid" } as const;
 type View = keyof typeof VIEWS;
+const LANGUAGE_KEY = "ruko-language";
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function Page() {
@@ -36,8 +38,19 @@ export default function Page() {
   const words = WORDS[language];
   const more = MORE[language];
 
+  const extra = EXTRA[language];
+
   useEffect(() => {
-    document.documentElement.lang = language;
+    // The last choice, or else the phone's own language.
+    const saved = localStorage.getItem(LANGUAGE_KEY);
+    const first = isLanguage(saved) ? saved : pickFrom(navigator.languages);
+    if (first) {
+      setLanguage(first);
+      setPaper(first);
+    }
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = language.replace("od-", "or-");
   }, [language]);
   useEffect(() => {
     if (result) heading.current?.focus();
@@ -140,6 +153,7 @@ export default function Page() {
 
   function pickLanguage(next: Language) {
     setLanguage(next);
+    localStorage.setItem(LANGUAGE_KEY, next);
     if (result) void run(result.text, next);
   }
 
@@ -155,13 +169,12 @@ export default function Page() {
   return (
     <>
       <header ref={board}>
-        <div className="languages" role="group" aria-label="Language">
-          {(Object.keys(LANGUAGES) as Language[]).map((code) => (
-            <button key={code} lang={code} type="button" aria-pressed={language === code} disabled={busy !== ""} onClick={() => pickLanguage(code)}>
-              {LANGUAGES[code]}
-            </button>
-          ))}
-        </div>
+        <label className="languages">
+          <span aria-hidden="true">अ A</span>
+          <select aria-label="Language" value={language} disabled={busy !== ""} onChange={(e) => pickLanguage(e.target.value as Language)}>
+            {Object.entries(LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+          </select>
+        </label>
         <div className="tailgate">
           <Eye mood={mood} />
           <h1><span className="name">Ruko</span></h1>
@@ -178,7 +191,7 @@ export default function Page() {
       </header>
 
       <main>
-        {error && <p className="error" role="alert">{error}</p>}
+        {error && <p className="error" role="alert">{errorIn(language, error)}</p>}
         {view === "practise" && <Practise language={language} onMood={setGameMood} />}
         {view === "loan" && <LoanCard found={EXAMPLE_LOAN} language={language} title={more.loanTitle} help={more.loanIntro} />}
         {view === "paid" && <Paid language={language} checked={result && result.level !== "none" ? result.text : ""} />}
@@ -297,8 +310,8 @@ export default function Page() {
             </label>
             <p className="try">{words.try}</p>
             <div className="examples">
-              {EXAMPLES.map(({ name, text: sample }) => (
-                <button key={name} type="button" className="link" disabled={busy !== ""} onClick={() => setText(sample)}>{name}</button>
+              {EXAMPLES.map(({ text: sample }, i) => (
+                <button key={sample} type="button" className="link" disabled={busy !== ""} onClick={() => setText(sample)}>{extra.examples[i]}</button>
               ))}
             </div>
           </form>
@@ -307,7 +320,7 @@ export default function Page() {
       <footer>
         <Lotus />
         <p className="slogan">{more.slogan}</p>
-        <p>Ruko can be wrong. What you check is sent to Sarvam AI, and Ruko doesn't save it. Don't include your own OTP, PIN or card number.</p>
+        <p>{extra.footer}</p>
       </footer>
     </>
   );

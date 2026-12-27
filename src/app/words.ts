@@ -1,5 +1,6 @@
 import type { Language } from "@/lib/translate";
 import type { Level } from "@/lib/verdict";
+import { TRANSLATED } from "./languages";
 
 const en = {
   speak: "Speak",
@@ -122,7 +123,7 @@ const hi: Words = {
   missing: "असली ख़र्च देखने के लिए लोन की रक़म, हर किस्त और किस्तों की संख्या भरें।",
 };
 
-export const WORDS: Record<Language, Words> = { "en-IN": en, "ta-IN": ta, "hi-IN": hi };
+export const WORDS: Record<Language, Words> = { "en-IN": en, "ta-IN": ta, "hi-IN": hi, ...TRANSLATED.words };
 
 export const RESULT: Record<Language, Record<Level, { title: string; note: string; steps: string[] }>> = {
   "en-IN": {
@@ -192,23 +193,21 @@ export const RESULT: Record<Language, Record<Level, { title: string; note: strin
       steps: ["पैसों की बात हो तो पहले बैंक या कंपनी को ख़ुद कॉल करें।", "OTP या PIN किसी को न बताएँ।"],
     },
   },
+  ...TRANSLATED.result,
 };
 
-/** Made-up examples. */
+/** Made-up examples. Their names are in extra-words.ts, in the same order. */
 export const EXAMPLES = [
   {
-    name: "KYC message",
     text: "Dear customer, your bank account will be blocked today. Update KYC now at http://bit.ly/kyc-example\nThen share the OTP you receive with our officer on 98000 00000.",
   },
   {
-    name: "“CBI” call",
     text: "A man on a video call said he is a CBI officer. He said a parcel in my name had drugs in it and I am under digital arrest.\nHe told me not to hang up or tell my family, and to pay Rs 50,000 to clear my name.",
   },
   {
-    name: "Loan paper",
     text: "QuickRupee personal loan\nLoan amount: Rs 50,000\nProcessing fee: Rs 2,500, taken from the loan\nInterest: 20% flat per year\nEMI: Rs 5,000 for 12 months\nLate payment charge: Rs 200 per day\nThe app may read your contacts and photos.",
   },
-  { name: "Ordinary bill", text: "Your electricity bill for December is Rs 1,240. The due date is 10 January. Pay at your nearest office or in the official app." },
+  { text: "Your electricity bill for December is Rs 1,240. The due date is 10 January. Pay at your nearest office or in the official app." },
 ];
 
 /** Steps for a loan that shows only loan warning signs, with nothing that looks like a scam message. */
@@ -228,6 +227,7 @@ const LOAN_STEPS: Record<Language, string[]> = {
     "लोन देने वाले से Key Fact Statement माँगें। उसमें सालाना ख़र्च (APR) और हर शुल्क लिखा होना चाहिए।",
     "फ़ैसला करने से पहले असली सालाना ब्याज की तुलना किसी बैंक से करें।",
   ],
+  ...TRANSLATED.loanSteps,
 };
 
 export function stepsFor(result: { level: Level; loan: object | null; findings: { id: string }[] }, language: Language): string[] {

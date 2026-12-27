@@ -1,3 +1,4 @@
+import { labelIn } from "./labels";
 import type { LoanTerms } from "./loan";
 import { readLoan } from "./read-loan";
 import { runRules } from "./rules";
@@ -89,6 +90,8 @@ export async function check(text: string, language: Language, services: Services
     if (!possible || (isLoan && chance(id) < SURE)) continue;
     // A fee cut from the loan is a cost, not a "pay first" scam.
     if (id === "pay_first" && isLoan && !feeSentFirst) continue;
+    // A claim that names one exact trick must be surer than a general warning.
+    if (sign.needsLine && chance(id) < SURE) continue;
     probabilities[id] = chance(id);
   }
 
@@ -119,13 +122,11 @@ export async function check(text: string, language: Language, services: Services
     ...kept.map((id) => ({ id, label: SIGNS[id].label, quote: quotes?.[id] ?? null })),
     ...rules,
   ];
-  const [summary, ...labels] = await Promise.all(
-    [cleanSummary(rawSummary, text), ...findings.map((f) => f.label)].map((part) => safeTranslate(part, language, translate)),
-  );
+  const summary = await safeTranslate(cleanSummary(rawSummary, text), language, translate);
   return {
     level: levelOf(probabilities, rules.length),
     summary,
-    findings: findings.map((finding, i) => ({ ...finding, label: labels[i] })),
+    findings: findings.map((finding) => ({ ...finding, label: labelIn(language, finding) })),
     loan: isLoan ? (terms ?? NO_TERMS) : null,
   };
 }

@@ -1,6 +1,6 @@
 import type { Decide, Question } from "./check";
 import { PERIODS, type LoanTerms, type Period } from "./loan";
-import { linesOf } from "./text";
+import { linesOf, plainDigits } from "./text";
 import { POSSIBLE } from "./verdict";
 
 const FIELDS = {
@@ -19,7 +19,7 @@ const PERIOD_OPTIONS: Record<Period, string> = {
   month: "Repaid monthly, or in one go after about 30 days",
 };
 
-const YEARS = /^\s*-?\s*(years?|yrs?|साल|वर्ष|ஆண்டு|வருட)/i;
+const YEARS = /^\s*-?\s*(years?|yrs?|साल|वर्ष|ஆண்டு|வருட|సంవత్సర|ఏళ్ల|ವರ್ಷ|വർഷ|বছর|વર્ષ|ਸਾਲ|ବର୍ଷ)/i;
 const MAX_NUMBERS = 60;
 
 interface Found {
@@ -30,7 +30,7 @@ interface Found {
 }
 
 export function numbersWithContext(text: string): Found[] {
-  return linesOf(text)
+  return linesOf(plainDigits(text))
     .flatMap((line) =>
       [...line.matchAll(/\d+(?:,\d+)*(?:\.\d+)?/g)].map((m) => {
         const after = line.slice(m.index + m[0].length);

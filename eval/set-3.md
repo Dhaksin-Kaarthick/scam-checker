@@ -15,8 +15,8 @@ Live Sarvam results on made-up messages.
 | en-court | scam | high | fake_police, threat | 2/2 | yes |  | scam |
 | en-support-remote | scam | high | secret, remote_app_name | 2/2 | yes |  | scam |
 | en-crypto | scam | high | big_returns | 1/1 | yes |  | scam |
-| en-scholarship | scam | high | pay_first | 1/1 | yes |  | scam |
-| ta-refund-qr | scam | high | secret, upi_receive, wrong_transfer, pay_first | 4/4 | yes |  | scam |
+| en-scholarship | scam | high | pay_first | 1/1 | dropped |  | scam |
+| ta-refund-qr | scam | high | secret, upi_receive, wrong_transfer, pay_first | 4/4 | dropped |  | scam |
 | ta-newnumber | scam | high | family_money, threat | 2/2 | yes |  | scam |
 | hi-lottery | scam | high | pay_first, threat | 2/2 | yes |  | scam |
 | hi-sim | scam | high | secret, threat | 2/2 | yes |  | scam |
@@ -27,8 +27,8 @@ Live Sarvam results on made-up messages.
 | ok-sub | ok | none |  | 0/0 | yes |  | scam |
 | ok-refund | ok | none |  | 0/0 | yes |  | scam |
 | ok-otp-hi | ok | none |  | 0/0 | yes |  | scam |
-| ok-ta-school | ok | none |  | 0/0 | yes |  | scam |
-| ok-ta-fee | ok | none |  | 0/0 | yes |  | scam |
+| ok-ta-school | ok | none |  | 0/0 | dropped |  | scam |
+| ok-ta-fee | ok | none |  | 0/0 | dropped |  | scam |
 | ok-doctor | ok | none |  | 0/0 | yes |  | scam |
 | ok-loan | ok | none |  | 0/0 | yes |  | loan |
 | loan-daily | loan | careful | loan_no_rate, loan_penalty | 1/2 | yes | payment | loan |

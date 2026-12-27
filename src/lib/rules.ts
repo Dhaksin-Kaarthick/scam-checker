@@ -7,7 +7,7 @@ export interface RuleHit {
   quote: string;
 }
 
-const RULES: { id: string; label: string; test: RegExp }[] = [
+export const RULES: { id: string; label: string; test: RegExp }[] = [
   {
     id: "remote_app_name",
     label: "It names an app that can share or control your screen.",
@@ -17,7 +17,7 @@ const RULES: { id: string; label: string; test: RegExp }[] = [
   {
     id: "digital_arrest",
     label: "It mentions “digital arrest”. No such thing exists in Indian law.",
-    test: /digital\s+arrest|डिजिटल\s+अरेस्ट|டிஜிட்டல்\s+(அரெஸ்ட்|கைது)/i,
+    test: /digital\s+arrest|डिजिटल\s+अरेस्ट|டிஜிட்டல்\s+(அரெஸ்ட்|கைது)|डिजिटल\s+अटक|డిజిటల్\s+అరెస్ట్|ಡಿಜಿಟಲ್\s+(ಅರೆಸ್ಟ್|ಬಂಧನ)|ഡിജിറ്റൽ\s+അറസ്റ്റ|ডিজিটাল\s+(অ্যারেস্ট|গ্রেফতার|গ্রেপ্তার)|ડિજિટલ\s+(અરેસ્ટ|ધરપકડ)|ਡਿਜੀਟਲ\s+(ਅਰੈਸਟ|ਗ੍ਰਿ(\u0A2B\u0A3C?|\u0A5E)ਤਾਰੀ)|ଡିଜିଟାଲ\s*(ଆରେଷ୍ଟ|ଗିରଫ)/i,
   },
   {
     id: "hidden_link",

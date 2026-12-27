@@ -152,6 +152,14 @@ const VOICES: Record<Language, string> = {
   "en-IN": "ishita_en_customer",
   "ta-IN": "nila_ta_customer",
   "hi-IN": "ritu_hi_customer_warm",
+  "te-IN": "bindu_te_customer",
+  "kn-IN": "spoorthi_kn_customer",
+  "ml-IN": "anagha_ml_companion",
+  "mr-IN": "ishita_mr_conversational",
+  "bn-IN": "roopa_bn_conversational",
+  "gu-IN": "pooja_gu_customer",
+  "pa-IN": "anand_pa_customer",
+  "od-IN": "subhashree_or_customer",
 };
 
 /** Bulbul text to speech. Returns base64 WAV audio. */

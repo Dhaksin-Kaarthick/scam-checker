@@ -10,9 +10,14 @@ export function linesOf(text: string): string[] {
   return lines.slice(0, MAX_LINES);
 }
 
+/** Writes digits such as ५ or ৫ as 5. Every character keeps its place. */
+export const plainDigits = (text: string) =>
+  // The digits of these scripts sit 128 places apart, starting with the Devanagari ०.
+  text.replace(/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯]/g, (digit) => String((digit.charCodeAt(0) - 0x966) % 0x80));
+
 /** Every number in the text, in a comparable form: "1,250.00" and "1250" match. */
 export function numbersIn(text: string): string[] {
-  const matches = text.normalize("NFKC").match(/\d+(?:,\d+)*(?:\.\d+)?/g) ?? [];
+  const matches = plainDigits(text).normalize("NFKC").match(/\d+(?:,\d+)*(?:\.\d+)?/g) ?? [];
   return matches.map((n) => String(Number(n.replace(/,/g, ""))));
 }
 

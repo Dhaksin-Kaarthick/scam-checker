@@ -17,9 +17,9 @@ it("compares with a bank using the same maths as the loan itself", () => {
   expect(cost.yearlyRate).toBeCloseTo(12, 5);
   expect(extraAtRate(1000, 12, "month", 0)).toBe(0);
 });
-it("has every new text in all three languages, with the same blanks", () => {
+it("has every new text in every language, with the same blanks", () => {
   const blanks = (text: unknown) => (String(text).match(/\{\w+\}/g) ?? []).sort().join();
-  for (const words of [MORE["ta-IN"], MORE["hi-IN"]])
+  for (const words of Object.values(MORE))
     for (const [key, value] of Object.entries(MORE["en-IN"])) {
       expect(words[key as keyof typeof words], key).toBeTruthy();
       expect(blanks(words[key as keyof typeof words]), key).toBe(blanks(value));
