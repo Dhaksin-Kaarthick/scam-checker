@@ -17,6 +17,7 @@ const bhaina = Baloo_Bhaina_2({ subsets: ["oriya"], variable: "--bhaina", preloa
 const fonts = [mukta, malar, baloo, thambi, tammudu, tamma, chettan, da, bhai, paaji, bhaina];
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ruko-scam-checker.vercel.app"),
   title: "Ruko: check before you pay",
   description: "Check a message, call or loan paper for warning signs, in 11 Indian languages, by text, voice or photo.",
 };

@@ -6,7 +6,7 @@ Ready to copy. Nothing here has been posted or sent.
 
 - Live app: https://ruko-scam-checker.vercel.app
 - Code: https://github.com/Dhaksin-Kaarthick/scam-checker
-- Demo video: add the link here
+- Demo video: https://github.com/Dhaksin-Kaarthick/scam-checker/blob/main/docs/ruko-demo.mp4 (use the YouTube link instead once it's uploaded)
 
 ## One line
 

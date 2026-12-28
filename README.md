@@ -4,6 +4,8 @@
 
 **Try it:** https://ruko-scam-checker.vercel.app
 
+**Watch it:** [68-second demo](docs/ruko-demo.mp4)
+
 Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Money track.
 
 ## What it does
