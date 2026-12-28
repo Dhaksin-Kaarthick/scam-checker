@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Ruko demo</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Mukta";src:url("assets/fonts/d3fa7cf3aedcc1c0-s.p.2yibybzdd5zj9.woff2") format("woff2");font-weight:400;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Mukta";src:url("assets/fonts/4cf47620a3490e4f-s.p.2dqc93ya4aqyh.woff2") format("woff2");font-weight:600;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Baloo";src:url("assets/fonts/3df855c5313a6ce1-s.p.3wiqdwqz1gfqe.woff2") format("woff2");font-weight:400 800;unicode-range:U+900-97F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A}
+@font-face{font-family:"Baloo";src:url("assets/fonts/4686f7842ee651e2-s.p.2zp15__9k16__.woff2") format("woff2");font-weight:400 800;unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Baloo";src:url("assets/fonts/bc4bf0d32e2ce3c5-s.2bb3bp4a6deyn.woff2") format("woff2");font-weight:400 800;unicode-range:U+964-965,U+B82-BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Baloo";src:url("assets/fonts/395c694f303d7732-s.1wys5eghzw3yf.woff2") format("woff2");font-weight:400 800;unicode-range:U+951-952,U+964-965,U+B83,U+C00-C7F,U+1CD5-1CD6,U+1CD8,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Baloo";src:url("assets/fonts/edf12382354c69bb-s.2ej_-3wxuegj5.woff2") format("woff2");font-weight:400 800;unicode-range:U+951-952,U+964-965,U+B83,U+C80-CF3,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+20B9,U+25CC,U+A830-A835}
+@font-face{font-family:"Baloo";src:url("assets/fonts/3fc19156d2498580-s.0cbvdz082cj3o.woff2") format("woff2");font-weight:400 800;unicode-range:U+307,U+323,U+951-952,U+964-965,U+B83,U+D00-D7F,U+1CDA,U+1CF2,U+200C-200D,U+20B9,U+25CC,U+A830-A832}
+@font-face{font-family:"Baloo";src:url("assets/fonts/0e99e1103f55aa29-s.3tf5ezedf-qfh.woff2") format("woff2");font-weight:400 800;unicode-range:U+951-952,U+964-965,U+980-9FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
+@font-face{font-family:"Baloo";src:url("assets/fonts/e49b60988df823b4-s.3m2hvpw4tqg0p.woff2") format("woff2");font-weight:400 800;unicode-range:U+951-952,U+964-965,U+A80-AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839}
+@font-face{font-family:"Baloo";src:url("assets/fonts/e97446f148fe5a56-s.3hs5m79h7opuz.woff2") format("woff2");font-weight:400 800;unicode-range:U+951-952,U+964-965,U+A01-A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839}
+@font-face{font-family:"Baloo";src:url("assets/fonts/895928497ca498e9-s.1n_-td75n3qhm.woff2") format("woff2");font-weight:400 800;unicode-range:U+951-952,U+964-965,U+B01-B77,U+1CDA,U+1CF2,U+200C-200D,U+20B9,U+25CC}
+
+*{box-sizing:border-box}
+body{margin:0;background:#08495a;color:#fff;font-family:"Mukta",sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden}
+.fill{position:absolute;inset:0}
+#bg{background:#08495a}
+#rays{position:absolute;left:-440px;top:-860px;width:2800px;height:2800px;border-radius:50%;background:repeating-conic-gradient(#0b5265 0 7.5deg,#08495a 7.5deg 15deg)}
+#scare,#danger{background:#a81025}
+#danger{opacity:0}
+.trim{position:absolute;left:-96px;width:2112px;height:24px;background:url("assets/trim.svg") repeat-x;background-size:58px 24px}
+#trimT{top:0}#trimB{bottom:0}
+.scene{position:absolute;inset:0}
+.col{position:absolute;left:130px;top:24px;bottom:24px;width:980px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1,h2,.big{font-family:"Baloo",sans-serif;font-weight:800;margin:0;color:#ffb912;line-height:1.04}
+h2{font-size:108px;max-width:980px}
+.w,.line{display:inline-block}
+.sub{font-size:44px;line-height:1.35;margin:30px 0 0;max-width:900px;color:#fff}
+#phone{position:absolute;left:1290px;top:51px;width:452px;height:978px}
+#bezel{position:absolute;inset:-18px;border-radius:64px;background:#ffb912;padding:4px}
+#bezel i{display:block;width:100%;height:100%;border-radius:60px;background:#161616}
+#glass{position:absolute;inset:0;border-radius:46px;overflow:hidden;background:#08495a}
+.screen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ring1,#ring2{position:absolute;left:1066px;top:90px;width:900px;height:900px;border-radius:50%;border:16px solid #ff5d8f;opacity:0}
+#note{width:1180px;background:#fff;color:#161616;border-radius:14px 48px 48px 48px;padding:48px 56px;font-size:46px;line-height:1.42}
+#note b{font-family:"Baloo";font-weight:800}
+#s-message .mid{position:absolute;inset:24px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:52px}
+#s-message h2{color:#fff;max-width:1500px;text-align:center;font-size:92px}
+.tag{font-size:30px;font-weight:600;color:#ffe3e7;margin:0}
+.hot{background:#ffd873;border-radius:8px;padding:0 8px}
+.brand{display:flex;align-items:center;justify-content:center;gap:36px}
+.eye{width:330px;height:215px;overflow:visible;flex:none}
+.flip{transform:scaleX(-1)}
+.name{font-family:"Baloo";font-weight:800;font-size:300px;line-height:.95;color:#ffb912;text-shadow:2px 2px 0 #fff,5px 5px 0 #fff,7px 7px 0 #c9182f,11px 11px 0 #c9182f,15px 15px 0 #c9182f}
+#rukoWrap{position:absolute;inset:24px 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#rukoWrap .sub{font-size:56px;text-align:center}
+#rukoWrap .sub b{font-family:"Baloo";font-weight:800;color:#ffb912}
+#bars{display:flex;align-items:center;gap:12px;height:120px;margin:34px 0 6px}
+#bars i{display:block;width:16px;height:110px;border-radius:8px;background:#ff5d8f}
+.half{display:block}
+.sub,.say{text-wrap:balance}
+.say{font-size:46px;line-height:1.3;margin:16px 0 0;max-width:960px}
+#nums{display:flex;align-items:flex-end;gap:56px}
+#nums p{margin:0;font-size:40px;font-weight:600}
+.big{font-size:190px;font-variant-numeric:tabular-nums}
+#n20{position:relative;color:#fff}
+#strike{position:absolute;left:-10px;top:88px;width:400px;height:18px;background:#c9182f;border-radius:9px;transform-origin:left center}
+#n45{font-size:290px}
+#chips{display:flex;flex-wrap:wrap;gap:20px;max-width:1040px;margin-top:40px}
+#chips span{display:block;font-family:"Baloo";font-weight:700;font-size:52px;line-height:1.25;padding:10px 30px;border-radius:18px;color:#161616;background:#fff}
+#chips span:nth-child(3n+1){background:#ffb912}
+#chips span:nth-child(3n){background:#ffd0de}
+.row{display:block;width:980px;font-family:"Baloo";font-weight:800;font-size:76px;line-height:1.1;padding:34px 44px;border-radius:26px;margin:0 0 26px}
+#r1{background:#ffb912;color:#161616}#r2{background:#0f7a43;color:#fff}#r3{background:#c9182f;color:#fff}
+#s-end .mid{position:absolute;inset:24px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s-end h2{color:#fff;font-size:96px;max-width:1500px;margin-top:34px}
+#link{font-family:"Baloo";font-weight:800;font-size:58px;color:#161616;background:#ffb912;border-radius:20px;padding:12px 40px;margin:36px 0 0}
+#s-end .sub{font-size:36px;max-width:1400px}
+#s-end .small{font-size:28px;margin:12px 0 0;color:#d9eef2}
+.lidbox{position:absolute;left:-160px;width:2240px;height:860px;background:#c9182f}
+#lidT{top:0;border-radius:0 0 50% 50% / 0 0 300px 300px;border-bottom:30px solid #ffb912}
+#lidB{bottom:0;border-radius:50% 50% 0 0 / 300px 300px 0 0;border-top:30px solid #161616}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="ruko-demo" data-start="0" data-width="1920" data-height="1080" data-duration="68.3">
+<div id="bg" class="fill"></div><div id="rays"></div><div id="scare" class="clip fill" data-start="0" data-duration="8.92" data-track-index="1"></div><div id="danger" class="fill"></div>
+<div id="ring1"></div><div id="ring2"></div>
+<div id="phone"><div id="bezel"><i></i></div><div id="glass">
+<video id="v-ruko" class="screen" src="assets/ruko.mp4" data-start="11.6" data-duration="3.25" data-track-index="2"  muted playsinline></video>
+<video id="v-check" class="screen" src="assets/check.mp4" data-start="14.85" data-duration="5.3" data-track-index="2"  muted playsinline></video>
+<video id="v-tamil" class="screen" src="assets/tamil.mp4" data-start="20.15" data-duration="11.5" data-track-index="2"  muted playsinline></video>
+<video id="v-marks" class="screen" src="assets/marks.mp4" data-start="31.65" data-duration="6.5" data-track-index="2"  muted playsinline></video>
+<video id="v-paper" class="screen" src="assets/paper.mp4" data-start="38.15" data-duration="4.85" data-track-index="2"  muted playsinline></video>
+<video id="v-loan" class="screen" src="assets/loan.mp4" data-start="43" data-duration="3.8" data-track-index="2"  muted playsinline></video>
+<video id="v-languages" class="screen" src="assets/languages.mp4" data-start="46.8" data-duration="7.15" data-track-index="2"  muted playsinline></video>
+<video id="v-practise" class="screen" src="assets/practise.mp4" data-start="53.95" data-duration="3.1" data-track-index="2"  muted playsinline></video>
+<video id="v-paid" class="screen" src="assets/paid.mp4" data-start="57.05" data-duration="3.9" data-track-index="2"  muted playsinline></video>
+</div></div>
+<section id="s-message" class="clip scene" data-start="0" data-duration="8.9" data-track-index="4"><div class="mid"><div id="note">Dear customer, your bank account will be <b id="hot1">blocked today</b>. Update KYC now at http://bit.ly/kyc-example. Then <b id="hot2">share the OTP</b> you receive with our officer on 98000 00000.</div><h2><span class="w">Imagine</span> <span class="w">your</span> <span class="w">grandmother</span> <span class="w">gets</span> <span class="w">this</span> <span class="w">message.</span></h2><p class="tag">A made-up example</p></div></section>
+<section id="s-ruko" class="clip scene" data-start="8.9" data-duration="5.95" data-track-index="4"><div id="rukoWrap"><div class="brand"><svg id="e1" class="eye" viewBox="0 0 200 130"><g class="brow"><path d="M18 40C52 4 128-4 184 28 130 14 66 20 18 40Z" fill="#ffb912"/></g><path d="M8 80C50 28 138 22 192 72 146 118 58 124 8 80Z" fill="#161616"/><path d="M20 79C58 40 134 34 178 72 138 106 62 112 20 79Z" fill="#fff"/><g class="pupil"><circle cx="101" cy="74" r="29" fill="#0a6b7c"/><circle cx="101" cy="74" r="29" fill="none" stroke="#ffb912" stroke-width="5" stroke-dasharray="5 6"/><circle cx="101" cy="74" r="15" fill="#161616"/><circle cx="93" cy="65" r="6" fill="#fff"/></g><path class="lid" d="M6 80C48 26 138 20 194 72 140 44 60 48 6 80Z" fill="#e0243a"/><g fill="#ffb912"><circle cx="58" cy="124" r="3.5"/><circle cx="80" cy="129" r="4.5"/><circle cx="104" cy="130" r="4.5"/><circle cx="128" cy="126" r="3.5"/></g></svg><div id="name1" class="name">Ruko</div><div class="flip"><svg id="e2" class="eye" viewBox="0 0 200 130"><g class="brow"><path d="M18 40C52 4 128-4 184 28 130 14 66 20 18 40Z" fill="#ffb912"/></g><path d="M8 80C50 28 138 22 192 72 146 118 58 124 8 80Z" fill="#161616"/><path d="M20 79C58 40 134 34 178 72 138 106 62 112 20 79Z" fill="#fff"/><g class="pupil"><circle cx="101" cy="74" r="29" fill="#0a6b7c"/><circle cx="101" cy="74" r="29" fill="none" stroke="#ffb912" stroke-width="5" stroke-dasharray="5 6"/><circle cx="101" cy="74" r="15" fill="#161616"/><circle cx="93" cy="65" r="6" fill="#fff"/></g><path class="lid" d="M6 80C48 26 138 20 194 72 140 44 60 48 6 80Z" fill="#e0243a"/><g fill="#ffb912"><circle cx="58" cy="124" r="3.5"/><circle cx="80" cy="129" r="4.5"/><circle cx="104" cy="130" r="4.5"/><circle cx="128" cy="126" r="3.5"/></g></svg></div></div><p class="sub" id="means"><span class="half">So she asks Ruko.</span> <span class="half">In Hindi, it means <b>“stop”</b>.</span></p></div></section>
+<section id="s-check" class="clip scene" data-start="14.85" data-duration="5.3" data-track-index="4"><div class="col"><h2><span class="line" id="c1">Pick a language.</span> <span class="line" id="c2">Paste the message.</span> <span class="line" id="c3">Check.</span></h2><p class="sub">A live check with Sarvam Prism. Only the waiting is cut.</p></div></section>
+<section id="s-tamil" class="clip scene" data-start="20.15" data-duration="11.5" data-track-index="4"><div class="col"><h2><span class="w">Ruko</span> <span class="w">answers</span> <span class="w">aloud,</span> <span class="w">in</span> <span class="w">Tamil.</span></h2><div id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="say" id="t1"><b>“Stop. This looks very risky.</b></p><p class="say" id="t2">It asks you to use a link to log in or give your details.</p><p class="say" id="t3">It asks for an OTP, PIN or password.”</p></div></section>
+<section id="s-marks" class="clip scene" data-start="31.65" data-duration="6.5" data-track-index="4"><div class="col"><h2><span class="w">It</span> <span class="w">marks</span> <span class="w">the</span> <span class="w">dangerous</span> <span class="w">lines.</span></h2><p class="sub">And explains why each one is a warning sign.</p></div></section>
+<section id="s-loan" class="clip scene" data-start="38.15" data-duration="8.65" data-track-index="4"><div class="col"><div id="nums"><div><p>The loan paper says</p><div class="big" id="n20">20%<div id="strike"></div></div></div></div><div id="real"><p class="sub">The real cost, every year</p><div class="big" id="n45">45.5%</div></div></div></section>
+<section id="s-languages" class="clip scene" data-start="46.8" data-duration="7.15" data-track-index="4"><div class="col"><h2><span class="w">It</span> <span class="w">speaks</span> <span class="w">11</span> <span class="w">languages.</span></h2><div id="chips"><span>English</span><span>हिन्दी</span><span>தமிழ்</span><span>తెలుగు</span><span>ಕನ್ನಡ</span><span>മലയാളം</span><span>मराठी</span><span>বাংলা</span><span>ગુજરાતી</span><span>ਪੰਜਾਬੀ</span><span>ଓଡ଼ିଆ</span></div></div></section>
+<section id="s-help" class="clip scene" data-start="53.95" data-duration="6.75" data-track-index="4"><div class="col"><div class="row" id="r1">Practise spotting scams</div><div class="row" id="r2">Warn your family</div><div class="row" id="r3">Already paid? Call 1930</div></div></section>
+<section id="s-end" class="clip scene" data-start="60.7" data-duration="7.6" data-track-index="4"><div class="mid"><div class="brand"><svg id="e3" class="eye" viewBox="0 0 200 130"><g class="brow"><path d="M18 40C52 4 128-4 184 28 130 14 66 20 18 40Z" fill="#ffb912"/></g><path d="M8 80C50 28 138 22 192 72 146 118 58 124 8 80Z" fill="#161616"/><path d="M20 79C58 40 134 34 178 72 138 106 62 112 20 79Z" fill="#fff"/><g class="pupil"><circle cx="101" cy="74" r="29" fill="#0a6b7c"/><circle cx="101" cy="74" r="29" fill="none" stroke="#ffb912" stroke-width="5" stroke-dasharray="5 6"/><circle cx="101" cy="74" r="15" fill="#161616"/><circle cx="93" cy="65" r="6" fill="#fff"/></g><path class="lid" d="M6 80C48 26 138 20 194 72 140 44 60 48 6 80Z" fill="#e0243a"/><g fill="#ffb912"><circle cx="58" cy="124" r="3.5"/><circle cx="80" cy="129" r="4.5"/><circle cx="104" cy="130" r="4.5"/><circle cx="128" cy="126" r="3.5"/></g></svg><div id="name2" class="name">Ruko</div><div class="flip"><svg id="e4" class="eye" viewBox="0 0 200 130"><g class="brow"><path d="M18 40C52 4 128-4 184 28 130 14 66 20 18 40Z" fill="#ffb912"/></g><path d="M8 80C50 28 138 22 192 72 146 118 58 124 8 80Z" fill="#161616"/><path d="M20 79C58 40 134 34 178 72 138 106 62 112 20 79Z" fill="#fff"/><g class="pupil"><circle cx="101" cy="74" r="29" fill="#0a6b7c"/><circle cx="101" cy="74" r="29" fill="none" stroke="#ffb912" stroke-width="5" stroke-dasharray="5 6"/><circle cx="101" cy="74" r="15" fill="#161616"/><circle cx="93" cy="65" r="6" fill="#fff"/></g><path class="lid" d="M6 80C48 26 138 20 194 72 140 44 60 48 6 80Z" fill="#e0243a"/><g fill="#ffb912"><circle cx="58" cy="124" r="3.5"/><circle cx="80" cy="129" r="4.5"/><circle cx="104" cy="130" r="4.5"/><circle cx="128" cy="126" r="3.5"/></g></svg></div></div><h2><span class="w">Wait.</span> <span class="w">Check</span> <span class="w">before</span> <span class="w">you</span> <span class="w">pay.</span></h2><p id="link">ruko-scam-checker.vercel.app</p><p class="sub">Built with Sarvam Prism, Sarvam 105B, Saaras, Bulbul, Document AI and Sarvam Translate</p><p class="small">The app and its results are real. The examples are made up. The voices are Sarvam Bulbul.</p></div></section>
+<div id="trimT" class="trim"></div><div id="trimB" class="trim"></div>
+<div id="lidT" class="lidbox"></div><div id="lidB" class="lidbox"></div>
+<audio id="say-message" src="assets/say-message.wav" data-start="0.3" data-duration="8.16" data-track-index="8" data-volume="1"></audio><audio id="say-ruko" src="assets/say-ruko.wav" data-start="9.2" data-duration="5.2" data-track-index="8" data-volume="1"></audio><audio id="say-check" src="assets/say-check.wav" data-start="15.15" data-duration="4.56" data-track-index="8" data-volume="1"></audio><audio id="say-tamil" src="assets/say-tamil.wav" data-start="21.5" data-duration="9.75" data-track-index="8" data-volume="1"></audio><audio id="say-marks" src="assets/say-marks.wav" data-start="31.95" data-duration="5.76" data-track-index="8" data-volume="1"></audio><audio id="say-loan" src="assets/say-loan.wav" data-start="38.45" data-duration="7.92" data-track-index="8" data-volume="1"></audio><audio id="say-languages" src="assets/say-languages.wav" data-start="47.1" data-duration="6.4" data-track-index="8" data-volume="1"></audio><audio id="say-help" src="assets/say-help.wav" data-start="54.25" data-duration="6" data-track-index="8" data-volume="1"></audio><audio id="say-end" src="assets/say-end.wav" data-start="61.2" data-duration="5.84" data-track-index="8" data-volume="1"></audio>
+<audio id="music" src="assets/music.m4a" data-start="0" data-duration="68.3" data-track-index="9" data-volume="0.55"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const pop = { opacity: 0, y: 70, duration: 0.55, ease: "back.out(1.6)" };
+const wordsIn = (id, at) => tl.from(id + " h2 .w", { ...pop, stagger: 0.07 }, at);
+const leave = (id, at) => tl.to(id, { x: -160, opacity: 0, duration: 0.3, ease: "power2.in" }, at);
+const cam = (at, d, scale, y, x = 0, ease = "power3.inOut") => tl.to("#phone", { scale, y, x, duration: d, ease }, at);
+
+// The painted world keeps moving, slowly.
+tl.fromTo("#rays", { rotation: 0 }, { rotation: 32, duration: 68.3, ease: "none" }, 0);
+tl.fromTo("#trimT", { x: 0 }, { x: 58, duration: 68.3, ease: "none" }, 0);
+tl.fromTo("#trimB", { x: 58 }, { x: 0, duration: 68.3, ease: "none" }, 0);
+
+// Scenes change with a blink of the painted eye.
+gsap.set("#lidT", { yPercent: -110 }); gsap.set("#lidB", { yPercent: 110 });
+for (const at of [8.55, 60.35]) {
+  tl.to("#lidT", { yPercent: 0, duration: 0.32, ease: "power3.in" }, at);
+  tl.to("#lidB", { yPercent: 0, duration: 0.32, ease: "power3.in" }, at);
+  tl.to("#lidT", { yPercent: -110, duration: 0.5, ease: "power3.out" }, at + 0.42);
+  tl.to("#lidB", { yPercent: 110, duration: 0.5, ease: "power3.out" }, at + 0.42);
+}
+
+// 1. The message
+tl.from("#note", { opacity: 0, y: -260, rotation: -3, duration: 0.7, ease: "back.out(1.5)" }, 0.15);
+tl.to("#note", { keyframes: { x: [0, -12, 12, -9, 9, -4, 0] }, duration: 0.5, ease: "none" }, 0.95);
+wordsIn("#s-message", 0.9);
+tl.from("#s-message .tag", { opacity: 0, duration: 0.5 }, 1.8);
+tl.to("#hot1", { backgroundColor: "#ffd873", color: "#a81025", duration: 0.3 }, 3.3);
+tl.to("#hot2", { backgroundColor: "#ffd873", color: "#a81025", duration: 0.3 }, 5.0);
+tl.fromTo("#note", { scale: 1 }, { scale: 1.06, duration: 6.4, ease: "sine.inOut" }, 2.1);
+
+// 2. Ruko
+tl.from("#name1", { scale: 0.3, opacity: 0, duration: 0.7, ease: "back.out(2)" }, 9.0);
+tl.from(["#e1", "#e2"], { scaleY: 0.05, duration: 0.5, ease: "power3.out", transformOrigin: "50% 60%" }, 9.05);
+tl.to(["#e1 .pupil", "#e2 .pupil"], { keyframes: { x: [0, -24, 24, 0] }, duration: 2, ease: "sine.inOut" }, 9.8);
+tl.from("#means", { opacity: 0, y: 40, duration: 0.5, ease: "power3.out" }, 9.7);
+tl.to("#rukoWrap", { x: -350, scale: 0.72, duration: 0.8, ease: "power3.inOut" }, 11.9);
+gsap.set("#phone", { y: 1150 });
+cam(11.9, 0.95, 1, 0, 0, "back.out(1.1)");
+tl.to(["#e1 .pupil", "#e2 .pupil"], { x: (i) => (i ? -26 : 26), duration: 0.5, ease: "power2.out" }, 12.4);
+leave("#rukoWrap", 14.5);
+
+// 3. Check
+["#c1", "#c2", "#c3"].forEach((id, i) => tl.from(id, { ...pop }, [15.0, 17.1, 18.7][i]));
+tl.from("#s-check .sub", { opacity: 0, y: 30, duration: 0.5 }, 15.6);
+cam(17.0, 0.9, 1.14, -10);
+leave("#s-check .col", 19.85);
+
+// 4. Stop, said aloud in Tamil
+tl.fromTo("#danger", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, 20.15);
+tl.to("#danger", { opacity: 0, duration: 1.3, ease: "power2.out" }, 20.45);
+["#ring1", "#ring2"].forEach((id, i) => {
+  tl.fromTo(id, { scale: 0.5, opacity: 0.9 }, { scale: 1.9, opacity: 0, duration: 1.3, ease: "power2.out", immediateRender: false }, 20.2 + i * 0.22);
+});
+cam(20.15, 0.4, 1.3, 0, 0, "back.out(2.2)");
+wordsIn("#s-tamil", 20.35);
+cam(21.6, 0.9, 1.46, 290);
+cam(27.6, 1.4, 1.08, 0);
+tl.from("#bars", { opacity: 0, duration: 0.3 }, 21.3);
+gsap.utils.toArray("#bars i").forEach((bar, b) => {
+  gsap.set(bar, { scaleY: 0.12 });
+  for (let k = 0; k < 53; k++) {
+    const v = Math.abs(Math.sin(b * 1.7 + k * 2.3) * Math.sin(b * 0.6 + k * 0.9));
+    tl.to(bar, { scaleY: k === 52 ? 0.12 : 0.15 + 0.85 * v, duration: 0.18, ease: "sine.inOut" }, 21.6 + k * 0.18);
+  }
+});
+[["#t1", 21.6], ["#t2", 24.0], ["#t3", 28.2]].forEach(([id, at]) => tl.from(id, { opacity: 0, y: 30, duration: 0.45, ease: "power3.out" }, at));
+leave("#s-tamil .col", 31.35);
+
+// 5. The marked lines
+wordsIn("#s-marks", 31.8);
+tl.from("#s-marks .sub", { opacity: 0, y: 30, duration: 0.5 }, 33.6);
+cam(34.0, 1.1, 1.46, 230);
+leave("#s-marks .col", 37.85);
+cam(37.6, 0.6, 1, 0);
+
+// 6. What the loan really costs
+tl.from("#nums", { ...pop }, 40.0);
+cam(39.2, 0.9, 1.22, 60);
+cam(42.9, 0.45, 1.46, 270, 0, "back.out(1.4)");
+tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 43.0);
+tl.from("#real", { opacity: 0, y: 60, duration: 0.4, ease: "power3.out" }, 43.1);
+const rate = { v: 20 }, shown = document.getElementById("n45");
+tl.to(rate, { v: 45.5, duration: 1.25, ease: "power2.out", onUpdate: () => { shown.textContent = rate.v.toFixed(1) + "%"; } }, 43.2);
+tl.fromTo("#n45", { scale: 1 }, { scale: 1.07, duration: 0.2, repeat: 1, yoyo: true, ease: "power2.out", transformOrigin: "0% 60%" }, 44.45);
+leave("#s-loan .col", 46.5);
+cam(46.3, 0.7, 1, 0);
+
+// 7. Eleven languages
+wordsIn("#s-languages", 46.95);
+tl.from("#chips span", { opacity: 0, scale: 0.4, y: 60, duration: 0.5, stagger: 0.24, ease: "back.out(1.8)" }, 47.7);
+leave("#s-languages .col", 53.65);
+
+// 8. Practise, warn, get help
+[["#r1", 54.15], ["#r2", 56.0], ["#r3", 57.4]].forEach(([id, at]) => tl.from(id, { opacity: 0, x: -240, rotation: -2, duration: 0.55, ease: "back.out(1.4)" }, at));
+cam(54.4, 1.2, 1.1, 0);
+tl.to("#phone", { opacity: 0, duration: 0.01 }, 60.72);
+
+// 9. The end
+tl.from("#name2", { scale: 0.3, opacity: 0, duration: 0.7, ease: "back.out(2)" }, 60.95);
+tl.from(["#e3", "#e4"], { scaleY: 0.05, duration: 0.5, ease: "power3.out", transformOrigin: "50% 60%" }, 60.95);
+wordsIn("#s-end", 63.6);
+tl.from("#link", { opacity: 0, scale: 0.7, duration: 0.5, ease: "back.out(1.8)" }, 64.6);
+tl.from("#s-end .sub", { opacity: 0, y: 24, duration: 0.5 }, 62.2);
+tl.from("#s-end .small", { opacity: 0, duration: 0.5 }, 63.2);
+tl.to(["#e3 .pupil", "#e4 .pupil"], { keyframes: { x: [0, -22, 22, 0] }, duration: 2.6, ease: "sine.inOut" }, 62.0);
+tl.to(["#e3", "#e4"], { scaleY: 0.08, duration: 0.12, repeat: 1, yoyo: true, ease: "power2.in" }, 66.6);
+window.__timelines["ruko-demo"] = tl;
+</script>
+</body>
+</html>
