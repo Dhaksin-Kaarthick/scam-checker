@@ -6,6 +6,8 @@
 
 **Watch it:** [68-second demo](docs/ruko-demo.mp4)
 
+[![Ruko: wait, check before you pay](src/app/opengraph-image.png)](https://ruko-scam-checker.vercel.app)
+
 Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Money track.
 
 ## What it does
@@ -64,7 +66,7 @@ What this doesn't show:
 
 - **The sets are small and made up.** Real scams change all the time, and some will be missed.
 - **Parcel delivery codes still raise an alarm.** Scammers ask for these too, so this was left as it is.
-- **Photos and voice were tried only a few times,** on clean computer-made samples.
+- **Photos and voice were tried only a few times,** on clean computer-made samples. On the live site, papers in Telugu, Bengali and Gujarati and spoken scams in Kannada, Marathi and Punjabi were all read correctly and got a warning.
 - **Loan papers and loan scams can look alike.** On 9 new examples (set 5, first run), all got the right kind of advice. In the latest run, so did 21 of the 22 older ones, which were used to make the fixes. The other one, a loan with daily payments, got scam advice.
 - **Extra warnings weren't scored.** A risky message can still show a warning that doesn't fit, next to the right ones.
 - Summaries were read, not scored. The Sarvam-written screen text was read through and corrected, and its numbers are tested, but no fluent speaker has checked it.
@@ -91,7 +93,7 @@ Run the tests with `npm test`.
 
 ## Status
 
-Working with live Sarvam results. Still to come: a test on real messages, photos and voices. The wording in every language except English still needs checking by fluent speakers.
+Finished for the hackathon and working with live Sarvam results. Next: a test on real messages, photos and voices. The wording in every language except English still needs checking by fluent speakers.
 
 Ruko can be wrong, and it isn't financial or legal advice. If you lost money to fraud in India, call 1930 or report it at [cybercrime.gov.in](https://cybercrime.gov.in).
 

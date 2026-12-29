@@ -8,6 +8,13 @@ Ready to copy. Nothing here has been posted or sent.
 - Code: https://github.com/Dhaksin-Kaarthick/scam-checker
 - Demo video: https://github.com/Dhaksin-Kaarthick/scam-checker/blob/main/docs/ruko-demo.mp4 (use the YouTube link instead once it's uploaded)
 
+## Before the final submission
+
+- [ ] The final submission details from Discord are followed
+- [ ] The demo video is on YouTube as Public or Unlisted, and its link is above
+- [ ] The last leaderboard update is sent before 12 AM on Dec 30
+- [ ] The app was tried once on a real phone
+
 ## One line
 
 Ruko checks a suspicious message, call or loan paper, and tells Indian families, aloud and in their own language, whether to stop before they pay.

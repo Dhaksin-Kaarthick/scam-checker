@@ -153,6 +153,8 @@ export default function Page() {
 
   function pickLanguage(next: Language) {
     setLanguage(next);
+    // A Telugu paper read as English comes out garbled, but an English one read as Telugu is fine.
+    setPaper(next);
     localStorage.setItem(LANGUAGE_KEY, next);
     if (result) void run(result.text, next);
   }
