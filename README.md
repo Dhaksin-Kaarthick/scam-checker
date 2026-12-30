@@ -8,7 +8,20 @@
 
 [![Ruko: wait, check before you pay](src/app/opengraph-image.png)](https://ruko-scam-checker.vercel.app)
 
-Being built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Money track.
+Built for the Sarvam Year-End Hackathon (Dec 25 to 30, 2026), Save More Money track.
+
+## Try it in one minute
+
+1. Open the [app](https://ruko-scam-checker.vercel.app), pick a language and paste one of these made-up messages.
+2. Press the red button, then **Listen**.
+3. For the loan maths, tap the **Loan paper** example and check it.
+
+| Message | What Ruko should say |
+|---|---|
+| **Tamil:** உங்கள் வங்கிக் கணக்கு இன்று முடக்கப்படும். உடனே உங்கள் போனுக்கு வந்த OTP-ஐச் சொல்லுங்கள். | Stop |
+| **Hindi:** आपका 2 लाख का लोन पास हो गया है। पैसे पाने के लिए पहले 3,500 रुपये फ़ीस भेजें। | Stop |
+| **Bengali:** আজ রাতেই আপনার বিদ্যুৎ সংযোগ কেটে দেওয়া হবে। এখনই আমাদের অফিসারকে ৯৮০০০৩৩৩৩৩ নম্বরে ফোন করুন। | Stop |
+| **English:** 482913 is your OTP for a payment of Rs 1,499. Do not share it with anyone. | No warning signs found |
 
 ## What it does
 
